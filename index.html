@@ -562,12 +562,14 @@ function _buildIndex(){
       INDEX.push({id,i,a,c,t,na:normMap(a),nc:c?normMap(c):null,nt:t?normMap(t):null,sk:c?skelCop(c):null});
     });
   }
+  // السطور اللي موجودة بالظبط في التسبحة اليومية مش بنكررها من الكتب
+  const dayLines=new Set(INDEX.map(e=>e.na.n));
   if(BOOKS) for(const id in BOOKS.pieces){
-    if(BOOKS.pieces[id].mine) BOOKS.pieces[id].an=0;
-    const p=BOOKS.pieces[id]; if(p.an) continue; // الأجزاء السنوية موجودة أصلًا في أيام الأسبوع
+    const p=BOOKS.pieces[id];
     p.nt=norm(p.t);
     p.l.forEach((l,i)=>{
       const a=l.ar||"", t=l.tr||"", c=l.cop||"";
+      if(p.an&&a&&dayLines.has(normMap(a).n)) return;
       INDEX.push({bk:1,id,i,a,c,t,na:a?normMap(a):null,nc:c?normMap(c):null,nt:t?normMap(t):null,sk:c?skelCop(c):null});
     });
   }
@@ -611,8 +613,8 @@ function search(qRaw){
   exact.sort((x,y)=>y.score-x.score);
   // لو النتايج قليلة، ندوّر على كلمات مكتوبة بشكل قريب
   let ALT=null;
-  if(exact.length<5&&!isCopQ){
-    const alts=terms.map(t=>t.length<3?[t]:[t,...closeWords(t)]);
+  if(exact.length<3&&!isCopQ){
+    const alts=terms.map(t=>t.length<4?[t]:[t,...closeWords(t)]);
     if(alts.some(a=>a.length>1)){
       ALT=alts.flat();
       for(const e of INDEX){
@@ -626,7 +628,7 @@ function search(qRaw){
   }
   // عناوين الألحان
   const titles=Object.keys(SECS).filter(id=>WHERE[id]&&inScope(id)&&terms.every(t=>SECS[id].nt.includes(t)));
-  const btitles=BOOKS?Object.keys(BOOKS.pieces).filter(id=>!BOOKS.pieces[id].an&&terms.every(t=>BOOKS.pieces[id].nt.includes(t))):[];
+  const btitles=BOOKS?Object.keys(BOOKS.pieces).filter(id=>BOOKS.pieces[id].nt&&terms.every(t=>BOOKS.pieces[id].nt.includes(t))):[];
   // بحث بالنطق (قبطي مكتوب بحروف عربي أو إنجليزي)
   let sound=[];
   if(!isCopQ){
