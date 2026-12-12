@@ -291,6 +291,7 @@
   النصوص القبطية والعربية من مكتبة <a href="https://tasbeha.org/hymn_library" target="_blank" rel="noopener">Tasbeha.org</a>
   عن طريق مشروع <a href="https://github.com/abanobmikaeel/coptic.io" target="_blank" rel="noopener">coptic.io</a>،
   وكتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك» من <a href="https://st-takla.org/" target="_blank" rel="noopener">St-Takla.org</a>،
+  ومدائح وألحان تسبحة كيهك من <a href="https://stgeorgesaman.com/libraries/hymns-library/occasionsandfeasts/kiahk/midnight-praise-kiahk-month/" target="_blank" rel="noopener">مكتبة ألحان كنيسة مارجرجس بنزلة السمان</a>،
   والقبطي المعرّب لأجزاء الأحد من <a href="https://github.com/markrofail/coptish-datastore" target="_blank" rel="noopener">Coptish</a>.<br>
   بيشتغل من غير نت بعد أول فتحة. لو لقيت غلط في نص، ابعتهولي.
 </footer>
@@ -350,13 +351,13 @@ const S={
   theme: store.get("theme","dark"),
   ky: store.get("ky","1"),
   scope: "all",
-  view: "day", pid: null, bk: store.get("bk","k"), kf: "all",
+  view: "day", pid: null, bk: store.get("bk2","g"), kf: "all",
   choir: store.get("choir","b"), wake: store.get("wake","1"),
 };
 let BOOKS=null;
 const BKIND={psali:"إبصالية",madeha:"مديح",lobsh:"لبش",tarh:"طرح",doxology:"ذكصولوجية",tafsir:"تفسير / معقّب",theotokia:"ثيئوطوكية",hoos:"هوس",lahn:"لحن",other:"ترتيب / أخرى"};
 const BFILT=[["all","الكل"],["psali","إبصاليات"],["madeha","مدائح"],["lobsh","ألباش"],["tarh","طروحات"],["doxology","ذكصولوجيات"],["theotokia","ثيئوطوكيات"],["tafsir","تفاسير"]];
-const BNAME={k:"الإبصلمودية الكيهكية",d:"دلال شهر كيهك",m:"مدائح كنيستنا"};
+const BNAME={g:"تسبحة كيهك (كنيسة مارجرجس)",k:"الإبصلمودية الكيهكية",d:"دلال شهر كيهك",m:"مدائح كنيستنا"};
 let DATA=null, SECS=null, WHERE=null, INDEX=null;
 
 /* ---------- تركيب التسبحة ---------- */
@@ -410,7 +411,7 @@ function renderLib(){
   if(!BOOKS){ $("#main").innerHTML='<div class="loading">جاري تحميل كتب كيهك…</div>'; return; }
   const list=libList();
   let h=`<div class="summary"><div class="t">${BNAME[S.bk]}</div>
-    <div class="m">${S.bk==="d"?"ده ترتيب السهرة الكيهكية كاملة من أولها لآخرها · من موقع الأنبا تكلا":S.bk==="m"?"المدائح اللي بتضيفها بنفسك، متخزنة على الموبايل ده وبتطلع في البحث":"كل ألحان ومدائح كيهك مرتبة زي الكتاب · من موقع الأنبا تكلا"}</div>
+    <div class="m">${S.bk==="g"?"تسبحة كيهك بالترتيب ومشكّلة، بالعربي والقبطي المعرّب · من مكتبة ألحان كنيسة مارجرجس بنزلة السمان":S.bk==="d"?"ده ترتيب السهرة الكيهكية كاملة من أولها لآخرها · من موقع الأنبا تكلا":S.bk==="m"?"المدائح اللي بتضيفها بنفسك، متخزنة على الموبايل ده وبتطلع في البحث":"كل ألحان ومدائح كيهك مرتبة زي الكتاب · من موقع الأنبا تكلا"}</div>
     <div class="pills" id="bks">${Object.entries(BNAME).map(([k,n])=>`<button data-b="${k}" class="${S.bk===k?"on":""}">${n}</button>`).join("")}</div>
     <div class="pills" id="kfs" style="margin-top:8px">${BFILT.map(([k,n])=>`<button data-k="${k}" class="${S.kf===k?"on":""}">${n}</button>`).join("")}</div>
     <div class="m" style="margin-top:6px">${num(list.length)} قطعة · افتح الفهرس ☰ عشان تنقل لأي قطعة</div>${LEGEND()}
@@ -422,7 +423,7 @@ function renderLib(){
   $("#main").innerHTML=h;
   $("#toc").innerHTML=list.map(id=>`<a href="#" data-pid="${id}"><span>${esc(BOOKS.pieces[id].t)}</span><small>${BKIND[BOOKS.pieces[id].k]}</small></a>`).join("");
   document.querySelectorAll("#days button").forEach(b=>b.classList.remove("on"));
-  $("#bks").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.bk=b.dataset.b;store.set("bk",S.bk);render();scrollTo(0,0);};
+  $("#bks").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.bk=b.dataset.b;store.set("bk2",S.bk);render();scrollTo(0,0);};
   $("#kfs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.kf=b.dataset.k;render();scrollTo(0,0);};
   if(S.bk==="m") bindAddForm();
   onScroll();
@@ -436,7 +437,7 @@ function jumpPiece(id,i){
 function openLib(){ S.view="lib"; history.pushState({v:"lib"},"","#lib"); closePanels(); render(); scrollTo(0,0); }
 function openPiece(id,i){
   // نفتح القطعة في مكانها جوه ترتيب الكتاب
-  if(!(BOOKS.order[S.bk]||[]).includes(id)) S.bk=["k","d","m"].find(b=>(BOOKS.order[b]||[]).includes(id))||"k";
+  if(!(BOOKS.order[S.bk]||[]).includes(id)) S.bk=["g","k","d","m"].find(b=>(BOOKS.order[b]||[]).includes(id))||"k";
   if(S.kf!=="all"&&BOOKS.pieces[id].k!==S.kf) S.kf="all";
   if(S.view!=="lib"){ S.view="lib"; history.pushState({v:"lib"},"","#lib"); render(); }
   else if(!document.getElementById(`s-b-${id}`)) render();
@@ -463,7 +464,7 @@ function renderDay(){
   h+=`</div>`;
   for(const id of order){
     const s=SECS[id];
-    h+=`<section class="sec" id="s-${id}"><h2>${esc(s.t)}${s.ky?'<span class="ky">كيهكي</span>':""}</h2><span class="kind">${KINDS[s.k]||""}${s.src?`<br><a class="aud" href="${s.src}" target="_blank" rel="noopener">🎵 اسمع اللحن</a>`:""}</span>`;
+    h+=`<section class="sec" id="s-${id}"><h2>${esc(s.t)}${s.ky?'<span class="ky">كيهكي</span>':""}</h2><span class="kind">${KINDS[s.k]||""}</span>`;
     if(!s.cop.length && S.lang!=="ar") h+=`<div class="note">الجزء ده بيتقال بالعربي بس</div>`;
     s.ar.forEach((a,i)=>{ const c=s.cop[i]; h+=lineHTML("l-"+id,i,a,c?s.tr[i]:"",c||""); });
     h+=`</section>`;
