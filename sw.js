@@ -1,5 +1,5 @@
 // تسبحة كيهك — يخلّي البرنامج يشتغل من غير نت
-const V = 'kiahk-v1';
+const V = 'kiahk-v2';
 const CORE = ['./', './index.html', './data.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './fonts/coptic.woff2', './fonts/coptic-latin.woff2', './fonts/amiri-400.woff2', './fonts/amiri-700.woff2'];
 
 self.addEventListener('install', e => {

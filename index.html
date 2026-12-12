@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1a1715">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="تسبحة كيهك">
 <meta name="description" content="تسبحة شهر كيهك — الإبصلمودية الكيهكية بالقبطي والعربي، مع بحث سريع بأي كلمة أو جملة">
 <link rel="manifest" href="manifest.webmanifest">
@@ -27,15 +27,15 @@
   }
   html[data-theme="sepia"]{
     --bg:#f3ead7; --bar:#efe4cd; --ink:#3a3026; --soft:#8a7a66;
-    --accent:#8c3b2e; --gold:#a8843f; --tint:#ebe0c7; --line:#dccfb2; --mark:#f0d58a;
+    --accent:#8c3b2e; --gold:#a8843f; --tint:#ebe0c7; --line:#dccfb2; --mark:#f0d58a; --tr:#6e4f26;
   }
   html[data-theme="light"]{
     --bg:#fbfaf7; --bar:#f4f2ec; --ink:#26231f; --soft:#857d72;
-    --accent:#8a2f2f; --gold:#a07a35; --tint:#f1eee6; --line:#e4dfd4; --mark:#f6e19a;
+    --accent:#8a2f2f; --gold:#a07a35; --tint:#f1eee6; --line:#e4dfd4; --mark:#f6e19a; --tr:#6a4a1c;
   }
   html[data-theme="dark"]{
     --bg:#131110; --bar:#1a1715; --ink:#d6cdbf; --soft:#8c8275;
-    --accent:#d39a7e; --gold:#c4a468; --tint:#1d1a17; --line:#2c2723; --mark:#6b5320;
+    --accent:#d39a7e; --gold:#c4a468; --tint:#1d1a17; --line:#2c2723; --mark:#6b5320; --tr:#cdb88f;
   }
   *{box-sizing:border-box}
   html{scroll-padding-top:150px; background:var(--bar)}
@@ -46,7 +46,7 @@
   header{
     position:sticky; top:0; z-index:20; background:var(--bar);
     border-bottom:1px solid var(--line);
-    padding:8px 14px 10px; padding-top:max(8px, env(safe-area-inset-top));
+    padding:8px 14px 10px; padding-top:max(10px, calc(env(safe-area-inset-top) + 12px));
   }
   .row{display:flex; align-items:center; justify-content:space-between; gap:6px; max-width:760px; margin:0 auto}
   .icon{
@@ -106,17 +106,26 @@
   .sec .kind{display:block; text-align:center; font-size:13px; color:var(--soft); margin-bottom:12px}
   .note{font-size:13.5px; color:var(--soft); text-align:center; margin:-4px 0 10px}
   .ln{
-    display:grid; grid-template-columns:1fr; gap:4px 18px; padding:9px 8px; border-radius:10px;
+    display:grid; grid-template-columns:1fr; gap:4px 16px; padding:9px 6px; border-radius:10px;
     border-bottom:1px solid var(--line); scroll-margin-top:160px;
   }
   .ln:last-child{border-bottom:0}
+  .ln.two .lt{order:-1}
   body.side .ln.two{grid-template-columns:1fr 1fr}
-  body.side .ln.two .ar{order:-1}
+  body.side .ln.two .lt{order:1; border-inline-start:1px solid var(--line); padding-inline-start:12px}
   .ar{font-size:var(--fs); line-height:1.95; white-space:pre-line}
-  .cop{font-family:var(--cfont); font-size:calc(var(--fs) * .9); line-height:1.85; direction:ltr; text-align:left; white-space:pre-line; color:var(--ink); opacity:.92}
-  body:not(.side) .ln.two .cop{padding-bottom:4px}
-  body.only-ar .cop, body.only-cop .ln.two .ar{display:none}
-  body.only-cop .ln.two{grid-template-columns:1fr !important}
+  .tr{font-size:var(--fs); line-height:1.95; white-space:pre-line; color:var(--tr)}
+  .cop{font-family:var(--cfont); font-size:calc(var(--fs) * .9); line-height:1.85; direction:ltr; text-align:left; white-space:pre-line; opacity:.92}
+  .lt .tr + .cop{margin-top:4px}
+  body.m-tr .cop, body.m-cop .tr, body.m-ar .lt{display:none}
+  body.m-ar .ln.two{grid-template-columns:1fr !important}
+  @media (max-width:600px){
+    main{padding:12px 10px 80px}
+    body.side .ln.two{gap:4px 10px}
+    body.side .ln.two .lt{padding-inline-start:8px}
+    body.side .ln.two .ar, body.side .ln.two .tr{font-size:calc(var(--fs) * .84); line-height:1.85}
+    body.side .ln.two .cop{font-size:calc(var(--fs) * .76)}
+  }
   .pl{color:var(--gold); font-weight:700}
   .flash{animation:fl 2.4s ease}
   @keyframes fl{0%,40%{background:var(--mark)} 100%{background:transparent}}
@@ -127,7 +136,7 @@
     position:fixed; inset:0; z-index:40; background:var(--bg); display:none; flex-direction:column;
   }
   #search.open{display:flex}
-  .sbar{background:var(--bar); border-bottom:1px solid var(--line); padding:10px 14px; padding-top:max(10px, env(safe-area-inset-top))}
+  .sbar{background:var(--bar); border-bottom:1px solid var(--line); padding:10px 14px; padding-top:max(10px, calc(env(safe-area-inset-top) + 12px))}
   .sbar .row{gap:8px}
   .sin{
     flex:1; display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--line);
@@ -147,6 +156,7 @@
   .hit .hd{font-size:12.5px; color:var(--soft); margin-inline-start:6px; font-weight:400}
   .hit .hx{font-size:17px; line-height:1.85; margin-top:2px}
   .hit .hx.c{font-family:var(--cfont); direction:ltr; text-align:left; font-size:15.5px}
+  .hit .hx.t{color:var(--tr)}
   .hit .tag{font-size:11.5px; color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:0 7px; margin-inline-start:6px}
   .tips{color:var(--soft); font-size:15px; line-height:2; padding:14px 4px}
   .tips b{color:var(--ink)}
@@ -177,10 +187,10 @@
   <div class="panel" id="pToc"><h3>فهرس التسبحة</h3><div id="toc"></div></div>
   <div class="panel" id="pSet">
     <h3>طريقة العرض</h3>
-    <div class="opt"><span>اللغة</span><div class="pills" data-k="lang">
-      <button data-v="both">قبطي وعربي</button><button data-v="ar">عربي بس</button><button data-v="cop">قبطي بس</button></div></div>
+    <div class="opt"><span>اللي يظهر</span><div class="pills" data-k="lang">
+      <button data-v="tr">قبطي معرّب + عربي</button><button data-v="cop">قبطي + عربي</button><button data-v="all">معرّب + قبطي + عربي</button><button data-v="ar">عربي بس</button></div></div>
     <div class="opt"><span>ترتيب العمودين</span><div class="pills" data-k="lay">
-      <button data-v="auto">تلقائي</button><button data-v="side">جنب بعض</button><button data-v="stack">تحت بعض</button></div></div>
+      <button data-v="side">جنب بعض</button><button data-v="stack">تحت بعض</button></div></div>
     <div class="opt"><span>حجم الخط</span><div class="pills" data-k="fs">
       <button data-v="17">صغير</button><button data-v="21">متوسط</button><button data-v="25">كبير</button><button data-v="30">كبير جدًا</button></div></div>
     <div class="opt"><span>الألوان</span><div class="pills" data-k="theme">
@@ -189,6 +199,7 @@
       <button data-v="1">تظهر</button><button data-v="0">التسبحة السنوية بس</button></div></div>
     <div class="sep"></div>
     <p class="hint">التسبحة بتتصلّى حسب اليوم: الأحد والإثنين والتلات بلحن <b>آدام</b>، والأربع والخميس والجمعة والسبت بلحن <b>واطس</b>. تسبحة ليلة الأحد (السهرة الكيهكية) بتتصلّى مساء السبت، فاختار «الأحد».</p>
+    <p class="hint">القبطي المعرّب لأجزاء يوم الأحد مأخوذ من نص كنسي جاهز، والباقي متحوّل من القبطي بقواعد النطق الكنسي، فممكن تلاقي اختلاف بسيط في كتابة كلمة عن الكتاب اللي معاك.</p>
     <p class="hint">المحتوى: التسبحة السنوية كاملة للسبع أيام، ومعاها إضافات شهر كيهك المتاحة (إبصاليات ومدائح آدام وواطس، العليقة، ثيئوطوكية السبت الكيهكية، وطرح كل أسبوع من الأربع أسابيع). ذكصولوجيات كيهك وطروحات كل قطعة من الثيئوطوكيات لسه مش متضافة.</p>
   </div>
   <div class="progress" id="prog"></div>
@@ -197,7 +208,8 @@
 <main id="main"><div class="loading">جاري التحميل…</div></main>
 <footer>
   النصوص القبطية والعربية من مكتبة <a href="https://tasbeha.org/hymn_library" target="_blank" rel="noopener">Tasbeha.org</a>
-  عن طريق مشروع <a href="https://github.com/abanobmikaeel/coptic.io" target="_blank" rel="noopener">coptic.io</a>.<br>
+  عن طريق مشروع <a href="https://github.com/abanobmikaeel/coptic.io" target="_blank" rel="noopener">coptic.io</a>،
+  والقبطي المعرّب لأجزاء الأحد من <a href="https://github.com/markrofail/coptish-datastore" target="_blank" rel="noopener">Coptish</a>.<br>
   بيشتغل من غير نت بعد أول فتحة. لو لقيت غلط في نص، ابعتهولي.
 </footer>
 <button id="top" aria-label="لفوق">↑</button>
@@ -206,7 +218,7 @@
   <div class="sbar">
     <div class="row">
       <div class="sin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="اكتب كلمة أو جملة بتتقال…" autocomplete="off" enterkeyhint="search"></div>
+        <input id="q" type="search" placeholder="اكتب كلمة أو جملة بالعربي أو المعرّب…" autocomplete="off" enterkeyhint="search"></div>
       <button class="icon" id="sClose" aria-label="قفل">✕</button>
     </div>
     <div class="sopts">
@@ -242,8 +254,8 @@ const autoWeek = cd.m===4 ? Math.min(4,Math.ceil(cd.d/7)) : 1;
 const S={
   day: today.getDay(),
   week: autoWeek,
-  lang: store.get("lang","both"),
-  lay: store.get("lay","auto"),
+  lang: store.get("lang2","tr"),
+  lay: store.get("lay2","side"),
   fs: store.get("fs","21"),
   theme: store.get("theme","dark"),
   ky: store.get("ky","1"),
@@ -300,10 +312,10 @@ function render(){
   for(const id of order){
     const s=SECS[id];
     h+=`<section class="sec" id="s-${id}"><h2>${esc(s.t)}${s.ky?'<span class="ky">كيهكي</span>':""}</h2><span class="kind">${KINDS[s.k]||""}</span>`;
-    if(!s.cop.length && S.lang==="cop") h+=`<div class="note">الجزء ده بيتقال بالعربي بس</div>`;
+    if(!s.cop.length && S.lang!=="ar") h+=`<div class="note">الجزء ده بيتقال بالعربي بس</div>`;
     s.ar.forEach((a,i)=>{
-      const c=s.cop[i];
-      h+=`<div class="ln${c?" two":""}" id="l-${id}-${i}">${c?`<div class="cop" lang="cop">${plus(esc(c))}</div>`:""}<div class="ar">${plus(esc(a))}</div></div>`;
+      const c=s.cop[i], t=s.tr[i];
+      h+=`<div class="ln${c?" two":""}" id="l-${id}-${i}"><div class="ar">${plus(esc(a))}</div>${c?`<div class="lt"><div class="tr">${plus(esc(t))}</div><div class="cop" lang="cop">${plus(esc(c))}</div></div>`:""}</div>`;
     });
     h+=`</section>`;
   }
@@ -316,10 +328,8 @@ function render(){
 }
 function applyView(){
   const b=document.body;
-  b.classList.toggle("only-ar",S.lang==="ar");
-  b.classList.toggle("only-cop",S.lang==="cop");
-  const side=S.lay==="side"||(S.lay==="auto"&&innerWidth>=700);
-  b.classList.toggle("side",side&&S.lang==="both");
+  for(const m of ["tr","cop","all","ar"]) b.classList.toggle("m-"+m,S.lang===m);
+  b.classList.toggle("side",S.lay==="side"&&S.lang!=="ar");
   document.documentElement.style.setProperty("--fs",S.fs+"px");
   document.documentElement.dataset.theme=S.theme;
   const tc={dark:"#1a1715",sepia:"#efe4cd",light:"#f4f2ec"}[S.theme];
@@ -395,7 +405,8 @@ function buildIndex(){
     s.nt=norm(s.t);
     s.ar.forEach((a,i)=>{
       const c=s.cop[i]||"";
-      INDEX.push({id,i,a,c,na:normMap(a),nc:c?normMap(c):null,sk:c?skelCop(c):null});
+      const t=s.tr[i]||"";
+      INDEX.push({id,i,a,c,t,na:normMap(a),nc:c?normMap(c):null,nt:t?normMap(t):null,sk:c?skelCop(c):null});
     });
   }
 }
@@ -421,10 +432,11 @@ function search(qRaw){
   const exact=[], seen=new Set();
   for(const e of INDEX){
     if(!WHERE[e.id]||!inScope(e.id)) continue;
-    const hay=isCopQ?e.nc:e.na; if(!hay) continue;
-    if(terms.every(t=>hay.n.includes(t))){
-      exact.push({e,score:(hay.n.includes(q)?10:0)+(hay.n.startsWith(q)?3:0),lang:isCopQ?"c":"a"});
-      seen.add(e.id+"|"+e.i);
+    const hays=isCopQ?[["c",e.nc]]:[["a",e.na],["t",e.nt]];
+    for(const [lang,hay] of hays){
+      if(!hay||!terms.every(t=>hay.n.includes(t))) continue;
+      exact.push({e,score:(hay.n.includes(q)?10:0)+(hay.n.startsWith(q)?3:0)+(lang==="t"?1:0),lang});
+      seen.add(e.id+"|"+e.i); break;
     }
   }
   exact.sort((x,y)=>y.score-x.score);
@@ -449,10 +461,12 @@ function search(qRaw){
   for(const id of titles.slice(0,8)) h+=hitHTML(id,null,`<div class="hx">${hl(SECS[id].t,normMap(SECS[id].t),terms)}</div>`,"اسم اللحن");
   const MAX=150;
   for(const {e,lang} of exact.slice(0,MAX)){
-    const txt=lang==="c"?`<div class="hx c" lang="cop">${hl(e.c,e.nc,terms)}</div>`:`<div class="hx">${hl(e.a,e.na,terms)}</div>`;
-    h+=hitHTML(e.id,e.i,txt);
+    const txt=lang==="c"?`<div class="hx c" lang="cop">${hl(e.c,e.nc,terms)}</div>`
+      :lang==="t"?`<div class="hx t">${hl(e.t,e.nt,terms)}</div><div class="hx">${esc(e.a)}</div>`
+      :`<div class="hx">${hl(e.a,e.na,terms)}</div>`;
+    h+=hitHTML(e.id,e.i,txt,lang==="t"?"قبطي معرّب":"");
   }
-  for(const {e} of sound.slice(0,40)) h+=hitHTML(e.id,e.i,`<div class="hx c" lang="cop">${esc(e.c)}</div><div class="hx">${esc(e.a)}</div>`,"قريب من النطق القبطي");
+  for(const {e} of sound.slice(0,40)) h+=hitHTML(e.id,e.i,`<div class="hx t">${esc(e.t)}</div><div class="hx">${esc(e.a)}</div>`,"قريب من النطق");
   if(exact.length>MAX) h+=`<div class="scount">وفيه ${num(exact.length-MAX)} نتيجة كمان — زوّد كلمة عشان تضيّق البحث.</div>`;
   box.innerHTML=h;
 }
@@ -465,8 +479,8 @@ function hitHTML(id,i,body,tag){
   return `<button class="hit" data-id="${id}" data-i="${i==null?"":i}"><div><span class="ht">${esc(SECS[id].t)}</span>${tag?`<span class="tag">${tag}</span>`:""}<span class="hd">${daysLabel(id)}</span></div>${body}</button>`;
 }
 function tipsHTML(short){
-  const ex=["قوموا يا بني النور","العليقة","السلام لك يا مريم","تين ثينو","شيري ني ماريا","Ⲧⲉⲛⲑⲏⲛⲟⲩ","إبصالية واطس","طرح"];
-  return `<div class="tips">${short?"":`اكتب أي كلمة أو جملة سمعتها في الكنيسة — بالعربي، أو بالقبطي، أو حتى القبطي بحروف عربي زي ما بتسمعه («تين ثينو إبشوي»)، والبرنامج يوصّلك للجزء على طول.<br>`}
+  const ex=["تين ثينو","قوموا يا بني النور","العليقة","شيري ني ماريا","آموينى تيرو","السلام لك يا مريم","إبصالية واطس","طرح"];
+  return `<div class="tips">${short?"":`اكتب أي كلمة أو جملة سمعتها في الكنيسة — بالعربي، أو بالقبطي المعرّب زي ما بتسمعه («تين ثينو إبشوي»)، والبرنامج يوصّلك للجزء على طول. لو الكلمة مكتوبة بشكل مختلف شوية هيطلعلك برضه النتايج القريبة من النطق.<br>`}
   <b>جرّب:</b><div class="chips">${ex.map(x=>`<button class="${/[Ⲁ-⳿]/.test(x)?"c":""}">${x}</button>`).join("")}</div></div>`;
 }
 function openSearch(){ $("#search").classList.add("open"); document.body.style.overflow="hidden"; const i=$("#q"); search(i.value); setTimeout(()=>i.focus(),50); }
@@ -484,7 +498,7 @@ function setupUI(){
   $("#toc").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();closePanels();jump(a.dataset.id);};
   document.querySelectorAll(".pills[data-k]").forEach(p=>p.onclick=e=>{
     const b=e.target.closest("button"); if(!b) return; const k=p.dataset.k; S[k]=b.dataset.v;
-    if(k!=="scope") store.set(k,S[k]);
+    if(k!=="scope") store.set({lang:"lang2",lay:"lay2"}[k]||k,S[k]);
     applyView();
     if(k==="ky"){buildWhere();render();}
     if(k==="scope") search($("#q").value);
