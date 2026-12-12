@@ -357,13 +357,14 @@ const S={
 let BOOKS=null;
 const BKIND={psali:"إبصالية",madeha:"مديح",lobsh:"لبش",tarh:"طرح",doxology:"ذكصولوجية",tafsir:"تفسير / معقّب",theotokia:"ثيئوطوكية",hoos:"هوس",lahn:"لحن",other:"لحن"};
 const BFILT=[["all","الكل"],["psali","إبصاليات"],["madeha","مدائح"],["lobsh","ألباش"],["tarh","طروحات"],["doxology","ذكصولوجيات"],["theotokia","ثيئوطوكيات"],["tafsir","تفاسير"]];
-const BNAME={g:"تسبحة نصف الليل",gv:"تسبحة عشية",gi:"رفع بخور عشية وباكر",gl:"قداس كيهك",gn:"برمون وعيد الميلاد",tv:"مدائح العذراء",k:"الإبصلمودية الكيهكية",d:"دلال شهر كيهك",m:"مدائح كنيستنا"};
+const BNAME={g:"تسبحة نصف الليل",gv:"تسبحة عشية",gi:"رفع بخور عشية وباكر",gl:"قداس كيهك",gn:"برمون وعيد الميلاد",tv:"مدائح العذراء",o:"الدرة الأرثوذكسية",k:"الإبصلمودية الكيهكية",d:"دلال شهر كيهك",m:"مدائح كنيستنا"};
 const BDESC={g:"تسبحة نصف الليل الكيهكية بالترتيب ومشكّلة، بالعربي والقبطي المعرّب · مكتبة ألحان كنيسة مارجرجس بنزلة السمان",
   gv:"تسبحة عشية السبت في كيهك: الإبصاليات والثيئوطوكية وتفاسيرها (الرومي والبحيري والمعقّب) · مكتبة كنيسة مارجرجس",
   gi:"ذكصولوجيات كيهك وأرباع الناقوس وختام الذكصولوجيات · مكتبة كنيسة مارجرجس",
   gl:"ألحان القداس في كيهك: الهيتنيات، مرد الإبركسيس والمزمور والإنجيل لكل أحد، الأسبسمس لكل أسبوع، والتوزيع · مكتبة كنيسة مارجرجس",
   gn:"برمون الميلاد وعيد الميلاد المجيد (٢٨ و٢٩ كيهك): رفع البخور وألحان القداس · مكتبة كنيسة مارجرجس",
   tv:"مدائح وتماجيد للعذراء مريم بتتقال في كيهك · من موقع الأنبا تكلا",
+  o:"كتاب الدرة الأرثوذكسية: تماجيد ومدائح كيهك وثيئوطوكيات السبت وتفاسير ساموتي والميلاد · من موقع الأنبا تكلا",
   d:"ده ترتيب السهرة الكيهكية كاملة من أولها لآخرها · من موقع الأنبا تكلا",
   k:"كل ألحان ومدائح كيهك مرتبة زي الكتاب · من موقع الأنبا تكلا",
   m:"المدائح اللي بتضيفها بنفسك، متخزنة على الموبايل ده وبتطلع في البحث"};
@@ -446,7 +447,7 @@ function jumpPiece(id,i){
 function openLib(){ S.view="lib"; history.pushState({v:"lib"},"","#lib"); closePanels(); render(); scrollTo(0,0); }
 function openPiece(id,i){
   // نفتح القطعة في مكانها جوه ترتيب الكتاب
-  if(!(BOOKS.order[S.bk]||[]).includes(id)) S.bk=["g","gv","gi","gl","gn","tv","k","d","m"].find(b=>(BOOKS.order[b]||[]).includes(id))||"k";
+  if(!(BOOKS.order[S.bk]||[]).includes(id)) S.bk=["g","gv","gi","gl","gn","tv","o","k","d","m"].find(b=>(BOOKS.order[b]||[]).includes(id))||"k";
   if(S.kf!=="all"&&BOOKS.pieces[id].k!==S.kf) S.kf="all";
   if(S.view!=="lib"){ S.view="lib"; history.pushState({v:"lib"},"","#lib"); render(); }
   else if(!document.getElementById(`s-b-${id}`)) render();
@@ -978,7 +979,7 @@ function setupExtras(){
 
 /* ---------- البداية ---------- */
 setupUI(); setupExtras(); applyView();
-const APPV="13";
+const APPV="14";
 const booksP=fetch("books.json?v="+APPV,{cache:"no-cache"}).then(r=>r.json()).catch(()=>null);
 fetch("data.json?v="+APPV,{cache:"no-cache"}).then(r=>r.json()).then(async d=>{
   DATA=d; SECS=d.sections; buildWhere(); buildIndex(); render();
