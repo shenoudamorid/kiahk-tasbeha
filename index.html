@@ -281,7 +281,7 @@
     <p class="hint">دوس على أي سطر عشان تحطه في المفضلة ⭐ أو تبعته لحد 🔗 أو تبدأ العرض من عنده 📺. وزرار ⏵ تحت على اليمين بيخلّي الصفحة تنزل لوحدها.</p>
     <p class="hint">التسبحة بتتصلّى حسب اليوم: الأحد والإثنين والتلات بلحن <b>آدام</b>، والأربع والخميس والجمعة والسبت بلحن <b>واطس</b>. تسبحة ليلة الأحد (السهرة الكيهكية) بتتصلّى مساء السبت، فاختار «الأحد».</p>
     <p class="hint">القبطي المعرّب لأجزاء يوم الأحد مأخوذ من نص كنسي جاهز، والباقي متحوّل من القبطي بقواعد النطق الكنسي، فممكن تلاقي اختلاف بسيط في كتابة كلمة عن الكتاب اللي معاك.</p>
-    <p class="hint">المحتوى: التسبحة السنوية كاملة للسبع أيام ومعاها إضافات كيهك في أماكنها، وكمان كل ألحان ومدائح كيهك من كتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك» (زرار الكتاب 📖 فوق): إبصاليات وألباش وطروحات وذكصولوجيات وتفاسير الثيئوطوكيات، وكلها داخلة في البحث.</p>
+    <p class="hint">المحتوى: التسبحة السنوية كاملة للسبع أيام ومعاها إضافات كيهك في أماكنها، ومن زرار الكتاب 📖: تسبحة نصف الليل وتسبحة عشية ورفع بخور عشية وباكر وألحان قداس كيهك، وكتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك»، وكلها داخلة في البحث.</p>
   </div>
   <div class="progress" id="prog"></div>
 </header>
@@ -291,7 +291,7 @@
   النصوص القبطية والعربية من مكتبة <a href="https://tasbeha.org/hymn_library" target="_blank" rel="noopener">Tasbeha.org</a>
   عن طريق مشروع <a href="https://github.com/abanobmikaeel/coptic.io" target="_blank" rel="noopener">coptic.io</a>،
   وكتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك» من <a href="https://st-takla.org/" target="_blank" rel="noopener">St-Takla.org</a>،
-  ومدائح وألحان تسبحة كيهك من <a href="https://stgeorgesaman.com/libraries/hymns-library/occasionsandfeasts/kiahk/midnight-praise-kiahk-month/" target="_blank" rel="noopener">مكتبة ألحان كنيسة مارجرجس بنزلة السمان</a>،
+  ومدائح وألحان كيهك (التسبحة والعشية ورفع البخور والقداس) من <a href="https://stgeorgesaman.com/libraries/hymns-library/occasionsandfeasts/kiahk/midnight-praise-kiahk-month/" target="_blank" rel="noopener">مكتبة ألحان كنيسة مارجرجس بنزلة السمان</a>،
   والقبطي المعرّب لأجزاء الأحد من <a href="https://github.com/markrofail/coptish-datastore" target="_blank" rel="noopener">Coptish</a>.<br>
   بيشتغل من غير نت بعد أول فتحة. لو لقيت غلط في نص، ابعتهولي.
 </footer>
@@ -355,9 +355,16 @@ const S={
   choir: store.get("choir","b"), wake: store.get("wake","1"),
 };
 let BOOKS=null;
-const BKIND={psali:"إبصالية",madeha:"مديح",lobsh:"لبش",tarh:"طرح",doxology:"ذكصولوجية",tafsir:"تفسير / معقّب",theotokia:"ثيئوطوكية",hoos:"هوس",lahn:"لحن",other:"ترتيب / أخرى"};
+const BKIND={psali:"إبصالية",madeha:"مديح",lobsh:"لبش",tarh:"طرح",doxology:"ذكصولوجية",tafsir:"تفسير / معقّب",theotokia:"ثيئوطوكية",hoos:"هوس",lahn:"لحن",other:"لحن"};
 const BFILT=[["all","الكل"],["psali","إبصاليات"],["madeha","مدائح"],["lobsh","ألباش"],["tarh","طروحات"],["doxology","ذكصولوجيات"],["theotokia","ثيئوطوكيات"],["tafsir","تفاسير"]];
-const BNAME={g:"تسبحة كيهك (كنيسة مارجرجس)",k:"الإبصلمودية الكيهكية",d:"دلال شهر كيهك",m:"مدائح كنيستنا"};
+const BNAME={g:"تسبحة نصف الليل",gv:"تسبحة عشية",gi:"رفع بخور عشية وباكر",gl:"قداس كيهك",k:"الإبصلمودية الكيهكية",d:"دلال شهر كيهك",m:"مدائح كنيستنا"};
+const BDESC={g:"تسبحة نصف الليل الكيهكية بالترتيب ومشكّلة، بالعربي والقبطي المعرّب · مكتبة ألحان كنيسة مارجرجس بنزلة السمان",
+  gv:"تسبحة عشية السبت في كيهك: الإبصاليات والثيئوطوكية وتفاسيرها (الرومي والبحيري والمعقّب) · مكتبة كنيسة مارجرجس",
+  gi:"ذكصولوجيات كيهك وأرباع الناقوس وختام الذكصولوجيات · مكتبة كنيسة مارجرجس",
+  gl:"ألحان القداس في كيهك: الهيتنيات، مرد الإبركسيس والمزمور والإنجيل لكل أحد، الأسبسمس لكل أسبوع، والتوزيع · مكتبة كنيسة مارجرجس",
+  d:"ده ترتيب السهرة الكيهكية كاملة من أولها لآخرها · من موقع الأنبا تكلا",
+  k:"كل ألحان ومدائح كيهك مرتبة زي الكتاب · من موقع الأنبا تكلا",
+  m:"المدائح اللي بتضيفها بنفسك، متخزنة على الموبايل ده وبتطلع في البحث"};
 let DATA=null, SECS=null, WHERE=null, INDEX=null;
 
 /* ---------- تركيب التسبحة ---------- */
@@ -411,7 +418,7 @@ function renderLib(){
   if(!BOOKS){ $("#main").innerHTML='<div class="loading">جاري تحميل كتب كيهك…</div>'; return; }
   const list=libList();
   let h=`<div class="summary"><div class="t">${BNAME[S.bk]}</div>
-    <div class="m">${S.bk==="g"?"تسبحة كيهك بالترتيب ومشكّلة، بالعربي والقبطي المعرّب · من مكتبة ألحان كنيسة مارجرجس بنزلة السمان":S.bk==="d"?"ده ترتيب السهرة الكيهكية كاملة من أولها لآخرها · من موقع الأنبا تكلا":S.bk==="m"?"المدائح اللي بتضيفها بنفسك، متخزنة على الموبايل ده وبتطلع في البحث":"كل ألحان ومدائح كيهك مرتبة زي الكتاب · من موقع الأنبا تكلا"}</div>
+    <div class="m">${BDESC[S.bk]||""}</div>
     <div class="pills" id="bks">${Object.entries(BNAME).map(([k,n])=>`<button data-b="${k}" class="${S.bk===k?"on":""}">${n}</button>`).join("")}</div>
     <div class="pills" id="kfs" style="margin-top:8px">${BFILT.map(([k,n])=>`<button data-k="${k}" class="${S.kf===k?"on":""}">${n}</button>`).join("")}</div>
     <div class="m" style="margin-top:6px">${num(list.length)} قطعة · افتح الفهرس ☰ عشان تنقل لأي قطعة</div>${LEGEND()}
@@ -437,7 +444,7 @@ function jumpPiece(id,i){
 function openLib(){ S.view="lib"; history.pushState({v:"lib"},"","#lib"); closePanels(); render(); scrollTo(0,0); }
 function openPiece(id,i){
   // نفتح القطعة في مكانها جوه ترتيب الكتاب
-  if(!(BOOKS.order[S.bk]||[]).includes(id)) S.bk=["g","k","d","m"].find(b=>(BOOKS.order[b]||[]).includes(id))||"k";
+  if(!(BOOKS.order[S.bk]||[]).includes(id)) S.bk=["g","gv","gi","gl","k","d","m"].find(b=>(BOOKS.order[b]||[]).includes(id))||"k";
   if(S.kf!=="all"&&BOOKS.pieces[id].k!==S.kf) S.kf="all";
   if(S.view!=="lib"){ S.view="lib"; history.pushState({v:"lib"},"","#lib"); render(); }
   else if(!document.getElementById(`s-b-${id}`)) render();
@@ -594,6 +601,8 @@ function hl(text,nm,terms){
     out+=esc(text.slice(last,a))+"<mark>"+esc(text.slice(a,e))+"</mark>"; last=e; }
   return out+esc(text.slice(last));
 }
+// الكلمة تتقبل بـ«ال» أو من غيرها
+function has(h,t){ return h.includes(t)||(t.length>4&&t.startsWith("ال")&&h.includes(t.slice(2))); }
 function search(qRaw){
   const box=$("#sresIn"), q=norm(qRaw);
   if(q.length<2){ box.innerHTML=tipsHTML(); return; }
@@ -607,7 +616,7 @@ function search(qRaw){
     if(!ok(e)) continue;
     const hays=isCopQ?[["c",e.nc]]:[["a",e.na],["t",e.nt]];
     for(const [lang,hay] of hays){
-      if(!hay||!terms.every(t=>hay.n.includes(t))) continue;
+      if(!hay||!terms.every(t=>has(hay.n,t))) continue;
       exact.push({e,score:(hay.n.includes(q)?10:0)+(hay.n.startsWith(q)?3:0)+(lang==="t"?1:0),lang});
       seen.add((e.bk?"b":"")+e.id+"|"+e.i); break;
     }
@@ -633,8 +642,8 @@ function search(qRaw){
     }
   }
   // عناوين الألحان
-  const titles=Object.keys(SECS).filter(id=>WHERE[id]&&inScope(id)&&terms.every(t=>SECS[id].nt.includes(t)));
-  const btitles=BOOKS?Object.keys(BOOKS.pieces).filter(id=>BOOKS.pieces[id].nt&&terms.every(t=>BOOKS.pieces[id].nt.includes(t))):[];
+  const titles=Object.keys(SECS).filter(id=>WHERE[id]&&inScope(id)&&terms.every(t=>has(SECS[id].nt,t)));
+  const btitles=BOOKS?Object.keys(BOOKS.pieces).filter(id=>BOOKS.pieces[id].nt&&terms.every(t=>has(BOOKS.pieces[id].nt,t))):[];
   // بحث بالنطق (قبطي مكتوب بحروف عربي أو إنجليزي)
   let sound=[];
   if(!isCopQ){
@@ -967,7 +976,7 @@ function setupExtras(){
 
 /* ---------- البداية ---------- */
 setupUI(); setupExtras(); applyView();
-const APPV="11";
+const APPV="12";
 const booksP=fetch("books.json?v="+APPV,{cache:"no-cache"}).then(r=>r.json()).catch(()=>null);
 fetch("data.json?v="+APPV,{cache:"no-cache"}).then(r=>r.json()).then(async d=>{
   DATA=d; SECS=d.sections; buildWhere(); buildIndex(); render();
