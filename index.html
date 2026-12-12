@@ -164,6 +164,20 @@
   .chips button{border:1px solid var(--line); background:var(--tint); border-radius:999px; padding:5px 13px; font-size:15px}
   .chips button.c{font-family:var(--cfont); direction:ltr}
 
+  .libbtn{margin-top:10px; border:1px solid var(--gold); background:transparent; color:var(--gold); border-radius:999px; padding:6px 16px; font-size:15px}
+  .plist{margin-top:6px}
+  .pi{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:right; background:transparent; border:0; border-bottom:1px solid var(--line); padding:12px 4px}
+  .pi:active{background:var(--tint)}
+  .pi .n{font-size:16.5px; line-height:1.7}
+  .pi .mt{font-size:12.5px; color:var(--soft); white-space:nowrap}
+  .pi .no{color:var(--gold); font-size:13px; min-width:24px; text-align:center}
+  .back{border:0; background:var(--tint); border-radius:999px; padding:6px 14px; font-size:15px; margin-bottom:6px}
+  .pnav{display:flex; justify-content:space-between; gap:10px; margin-top:26px}
+  .pnav button{flex:1; border:1px solid var(--line); background:transparent; border-radius:12px; padding:10px; font-size:14.5px; line-height:1.6; text-align:center}
+  .pnav button:disabled{opacity:.35}
+  .srcl{display:block; text-align:center; font-size:13px; color:var(--soft); margin-top:16px}
+  .srcl a{color:var(--accent)}
+  body.m-cop .lt.tronly .tr{display:block}
   #top{
     position:fixed; left:16px; bottom:max(18px, env(safe-area-inset-bottom)); z-index:15;
     width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--bar);
@@ -180,6 +194,7 @@
   <div class="row">
     <button class="icon" id="bToc" aria-label="الفهرس"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
     <div class="date"><div class="d">تسبحة كيهك</div><div class="s" id="cdate"></div></div>
+    <button class="icon" id="bLib" aria-label="كل ألحان ومدائح كيهك"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg></button>
     <button class="icon" id="bSearch" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon" id="bSet" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
   </div>
@@ -200,7 +215,7 @@
     <div class="sep"></div>
     <p class="hint">التسبحة بتتصلّى حسب اليوم: الأحد والإثنين والتلات بلحن <b>آدام</b>، والأربع والخميس والجمعة والسبت بلحن <b>واطس</b>. تسبحة ليلة الأحد (السهرة الكيهكية) بتتصلّى مساء السبت، فاختار «الأحد».</p>
     <p class="hint">القبطي المعرّب لأجزاء يوم الأحد مأخوذ من نص كنسي جاهز، والباقي متحوّل من القبطي بقواعد النطق الكنسي، فممكن تلاقي اختلاف بسيط في كتابة كلمة عن الكتاب اللي معاك.</p>
-    <p class="hint">المحتوى: التسبحة السنوية كاملة للسبع أيام، ومعاها إضافات شهر كيهك المتاحة (إبصاليات ومدائح آدام وواطس، العليقة، ثيئوطوكية السبت الكيهكية، وطرح كل أسبوع من الأربع أسابيع). ذكصولوجيات كيهك وطروحات كل قطعة من الثيئوطوكيات لسه مش متضافة.</p>
+    <p class="hint">المحتوى: التسبحة السنوية كاملة للسبع أيام ومعاها إضافات كيهك في أماكنها، وكمان كل ألحان ومدائح كيهك من كتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك» (زرار الكتاب 📖 فوق): إبصاليات وألباش وطروحات وذكصولوجيات وتفاسير الثيئوطوكيات، وكلها داخلة في البحث.</p>
   </div>
   <div class="progress" id="prog"></div>
 </header>
@@ -209,6 +224,7 @@
 <footer>
   النصوص القبطية والعربية من مكتبة <a href="https://tasbeha.org/hymn_library" target="_blank" rel="noopener">Tasbeha.org</a>
   عن طريق مشروع <a href="https://github.com/abanobmikaeel/coptic.io" target="_blank" rel="noopener">coptic.io</a>،
+  وكتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك» من <a href="https://st-takla.org/" target="_blank" rel="noopener">St-Takla.org</a>،
   والقبطي المعرّب لأجزاء الأحد من <a href="https://github.com/markrofail/coptish-datastore" target="_blank" rel="noopener">Coptish</a>.<br>
   بيشتغل من غير نت بعد أول فتحة. لو لقيت غلط في نص، ابعتهولي.
 </footer>
@@ -260,7 +276,12 @@ const S={
   theme: store.get("theme","dark"),
   ky: store.get("ky","1"),
   scope: "all",
+  view: "day", pid: null, bk: store.get("bk","k"), kf: "all",
 };
+let BOOKS=null;
+const BKIND={psali:"إبصالية",madeha:"مديح",lobsh:"لبش",tarh:"طرح",doxology:"ذكصولوجية",tafsir:"تفسير / معقّب",theotokia:"ثيئوطوكية",hoos:"هوس",lahn:"لحن",other:"ترتيب / أخرى"};
+const BFILT=[["all","الكل"],["psali","إبصاليات"],["madeha","مدائح"],["lobsh","ألباش"],["tarh","طروحات"],["doxology","ذكصولوجيات"],["theotokia","ثيئوطوكيات"],["tafsir","تفاسير"]];
+const BNAME={k:"الإبصلمودية الكيهكية",d:"دلال شهر كيهك"};
 let DATA=null, SECS=null, WHERE=null, INDEX=null;
 
 /* ---------- تركيب التسبحة ---------- */
@@ -296,6 +317,64 @@ function buildWhere(){ // كل جزء بيتقال في أنهي يوم/أسبو
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function plus(html){return html.replace(/\s+\+\s+/g,"\n+ ").replace(/(^|\n)\+\s*/g,'$1<span class="pl">✚ </span>');}
 function render(){
+  if(S.view==="lib") return renderLib();
+  if(S.view==="piece") return renderPiece();
+  return renderDay();
+}
+function lineHTML(pre,i,a,t,c){
+  if(!c&&!t) return `<div class="ln" id="${pre}-${i}"><div class="ar">${plus(esc(a))}</div></div>`;
+  const lt=`<div class="lt${c?"":" tronly"}">${t?`<div class="tr">${plus(esc(t))}</div>`:""}${c?`<div class="cop" lang="cop">${plus(esc(c))}</div>`:""}</div>`;
+  return `<div class="ln two" id="${pre}-${i}">${a?`<div class="ar">${plus(esc(a))}</div>`:'<div class="ar"></div>'}${lt}</div>`;
+}
+function pMeta(p){ return [BKIND[p.k],p.tu==="adam"?"آدام":p.tu==="watos"?"واطس":"",p.d!=null?AR_DAYS[p.d]:""].filter(Boolean).join(" · "); }
+function libList(){ return BOOKS.order[S.bk].filter(id=>S.kf==="all"||BOOKS.pieces[id].k===S.kf); }
+function renderLib(){
+  if(!BOOKS){ $("#main").innerHTML='<div class="loading">جاري تحميل كتب كيهك…</div>'; return; }
+  const list=libList();
+  let h=`<div class="summary"><div class="t">كل ألحان ومدائح كيهك</div>
+    <div class="m">من كتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك» · مرتبين زي ترتيب الكتاب</div>
+    <div class="pills" id="bks">${Object.entries(BNAME).map(([k,n])=>`<button data-b="${k}" class="${S.bk===k?"on":""}">${n}</button>`).join("")}</div>
+    <div class="pills" id="kfs" style="margin-top:8px">${BFILT.map(([k,n])=>`<button data-k="${k}" class="${S.kf===k?"on":""}">${n}</button>`).join("")}</div>
+    <div class="m" style="margin-top:6px">${num(list.length)} قطعة</div></div><div class="plist">`;
+  list.forEach((id,n)=>{ const p=BOOKS.pieces[id];
+    h+=`<button class="pi" data-id="${id}"><span class="no">${num(BOOKS.order[S.bk].indexOf(id)+1)}</span><span style="flex:1"><span class="n">${esc(p.t)}</span>${p.an?' <span class="ky" style="color:var(--soft);border-color:var(--line)">من التسبحة السنوية</span>':""}<br><span class="mt">${pMeta(p)}</span></span></button>`; });
+  h+=`</div>`;
+  $("#main").innerHTML=h;
+  $("#toc").innerHTML=list.map(id=>`<a href="#" data-pid="${id}"><span>${esc(BOOKS.pieces[id].t)}</span><small>${BKIND[BOOKS.pieces[id].k]}</small></a>`).join("");
+  document.querySelectorAll("#days button").forEach(b=>b.classList.remove("on"));
+  $("#bks").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.bk=b.dataset.b;store.set("bk",S.bk);render();};
+  $("#kfs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.kf=b.dataset.k;render();};
+  $(".plist").onclick=e=>{const b=e.target.closest(".pi");if(!b)return;openPiece(b.dataset.id);};
+  onScroll();
+}
+function renderPiece(){
+  const p=BOOKS.pieces[S.pid]; if(!p){S.view="lib";return renderLib();}
+  const ord=BOOKS.order[S.bk].includes(S.pid)?BOOKS.order[S.bk]:BOOKS.order[S.bk==="k"?"d":"k"];
+  const k=ord.indexOf(S.pid), prev=ord[k-1], next=ord[k+1];
+  let h=`<div class="summary" style="text-align:right"><button class="back" id="bBack">→ رجوع للقائمة</button>
+    <div class="t" style="text-align:center">${esc(p.t)}</div><div class="m" style="text-align:center">${pMeta(p)}</div></div>
+    <section class="sec" id="s-${S.pid}">`;
+  if(!p.l.some(l=>l.tr||l.cop) && S.lang!=="ar") h+=`<div class="note">القطعة دي بالعربي بس</div>`;
+  p.l.forEach((l,i)=>{ h+=lineHTML("b-"+S.pid,i,l.ar||"",l.tr||"",l.cop||""); });
+  h+=`</section><div class="pnav"><button id="pPrev" ${prev?"":"disabled"}>→ ${prev?esc(BOOKS.pieces[prev].t.slice(0,40)):"اللي قبلها"}</button><button id="pNext" ${next?"":"disabled"}>${next?esc(BOOKS.pieces[next].t.slice(0,40)):"اللي بعدها"} ←</button></div>
+    <span class="srcl">المصدر: <a href="${p.src}" target="_blank" rel="noopener">St-Takla.org</a></span>`;
+  $("#main").innerHTML=h;
+  $("#toc").innerHTML=ord.map(id=>`<a href="#" data-pid="${id}"><span>${esc(BOOKS.pieces[id].t)}</span><small>${BKIND[BOOKS.pieces[id].k]}</small></a>`).join("");
+  document.querySelectorAll("#days button").forEach(b=>b.classList.remove("on"));
+  $("#bBack").onclick=()=>{ if(history.state&&history.state.v==="piece") history.back(); else {S.view="lib";render();scrollTo(0,0);} };
+  if(prev) $("#pPrev").onclick=()=>openPiece(prev,null,true);
+  if(next) $("#pNext").onclick=()=>openPiece(next,null,true);
+  onScroll();
+}
+function openLib(){ S.view="lib"; history.pushState({v:"lib"},"","#lib"); closePanels(); render(); scrollTo(0,0); }
+function openPiece(id,i,replace){
+  S.view="piece"; S.pid=id;
+  if(!BOOKS.order[S.bk].includes(id)) S.bk=BOOKS.order.k.includes(id)?"k":"d";
+  (replace?history.replaceState:history.pushState).call(history,{v:"piece",id},"","#p="+id);
+  closePanels(); render();
+  if(i!=null) requestAnimationFrame(()=>jump("b",i,id)); else scrollTo(0,0);
+}
+function renderDay(){
   const {day,order}=compose(S.day,S.week,S.ky);
   const isSat=S.day===6, kyOn=S.ky==="1";
   const tune=day.tune==="adam"?"آدام":"واطس";
@@ -308,15 +387,13 @@ function render(){
   }
   const last=store.get("last_"+S.day,null);
   if(last && order.includes(last.id)) h+=`<button class="resume" data-id="${last.id}" data-i="${last.i||0}">كمّل من: ${esc(SECS[last.id].t)}</button>`;
+  if(BOOKS) h+=`<br><button class="libbtn" id="goLib">📖 كل ألحان ومدائح كيهك (${num(Object.keys(BOOKS.pieces).length)} قطعة)</button>`;
   h+=`</div>`;
   for(const id of order){
     const s=SECS[id];
     h+=`<section class="sec" id="s-${id}"><h2>${esc(s.t)}${s.ky?'<span class="ky">كيهكي</span>':""}</h2><span class="kind">${KINDS[s.k]||""}</span>`;
     if(!s.cop.length && S.lang!=="ar") h+=`<div class="note">الجزء ده بيتقال بالعربي بس</div>`;
-    s.ar.forEach((a,i)=>{
-      const c=s.cop[i], t=s.tr[i];
-      h+=`<div class="ln${c?" two":""}" id="l-${id}-${i}"><div class="ar">${plus(esc(a))}</div>${c?`<div class="lt"><div class="tr">${plus(esc(t))}</div><div class="cop" lang="cop">${plus(esc(c))}</div></div>`:""}</div>`;
-    });
+    s.ar.forEach((a,i)=>{ const c=s.cop[i]; h+=lineHTML("l-"+id,i,a,c?s.tr[i]:"",c||""); });
     h+=`</section>`;
   }
   $("#main").innerHTML=h;
@@ -324,6 +401,7 @@ function render(){
   document.querySelectorAll("#days button").forEach(b=>b.classList.toggle("on",+b.dataset.w===S.day));
   const wb=$("#weeks"); if(wb) wb.onclick=e=>{const b=e.target.closest("button");if(!b)return;S.week=+b.dataset.w;render();};
   const rb=$(".resume"); if(rb) rb.onclick=()=>jump(rb.dataset.id,+rb.dataset.i);
+  const gl=$("#goLib"); if(gl) gl.onclick=openLib;
   onScroll();
 }
 function applyView(){
@@ -336,8 +414,8 @@ function applyView(){
   document.querySelector('meta[name="theme-color"]').content=tc;
   document.querySelectorAll(".pills[data-k]").forEach(p=>p.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===String(S[p.dataset.k]))));
 }
-function jump(id,i){
-  const el=document.getElementById(i!=null?`l-${id}-${i}`:`s-${id}`)||document.getElementById(`s-${id}`);
+function jump(id,i,pid){
+  const el=id==="b"?document.getElementById(`b-${pid}-${i}`):(document.getElementById(i!=null?`l-${id}-${i}`:`s-${id}`)||document.getElementById(`s-${id}`));
   if(!el) return;
   el.scrollIntoView({block:i!=null?"center":"start"});
   if(i!=null){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
@@ -409,6 +487,14 @@ function buildIndex(){
       INDEX.push({id,i,a,c,t,na:normMap(a),nc:c?normMap(c):null,nt:t?normMap(t):null,sk:c?skelCop(c):null});
     });
   }
+  if(BOOKS) for(const id in BOOKS.pieces){
+    const p=BOOKS.pieces[id]; if(p.an) continue; // الأجزاء السنوية موجودة أصلًا في أيام الأسبوع
+    p.nt=norm(p.t);
+    p.l.forEach((l,i)=>{
+      const a=l.ar||"", t=l.tr||"", c=l.cop||"";
+      INDEX.push({bk:1,id,i,a,c,t,na:a?normMap(a):null,nc:c?normMap(c):null,nt:t?normMap(t):null,sk:c?skelCop(c):null});
+    });
+  }
 }
 function hl(text,nm,terms){
   // نلوّن كل كلمة من البحث جوه النص الأصلي
@@ -428,26 +514,29 @@ function search(qRaw){
   if(q.length<2){ box.innerHTML=tipsHTML(); return; }
   const terms=q.split(" ").filter(Boolean);
   const isCopQ=/[Ⲁ-⳿Ϣ-ϯ]/.test(qRaw);
-  const inScope=id=>S.scope==="all"||(WHERE[id]||[]).some(x=>x.w===S.day&&(SECS[id].k!=="exposition"||x.wk===S.week));
+  const inScope0=id=>S.scope==="all"||(WHERE[id]||[]).some(x=>x.w===S.day&&(SECS[id].k!=="exposition"||x.wk===S.week));
+  const ok=e=>e.bk?(S.scope==="all"||BOOKS.pieces[e.id].d===S.day||BOOKS.pieces[e.id].d==null):(WHERE[e.id]&&inScope0(e.id));
+  const inScope=inScope0;
   const exact=[], seen=new Set();
   for(const e of INDEX){
-    if(!WHERE[e.id]||!inScope(e.id)) continue;
+    if(!ok(e)) continue;
     const hays=isCopQ?[["c",e.nc]]:[["a",e.na],["t",e.nt]];
     for(const [lang,hay] of hays){
       if(!hay||!terms.every(t=>hay.n.includes(t))) continue;
       exact.push({e,score:(hay.n.includes(q)?10:0)+(hay.n.startsWith(q)?3:0)+(lang==="t"?1:0),lang});
-      seen.add(e.id+"|"+e.i); break;
+      seen.add((e.bk?"b":"")+e.id+"|"+e.i); break;
     }
   }
   exact.sort((x,y)=>y.score-x.score);
   // عناوين الألحان
   const titles=Object.keys(SECS).filter(id=>WHERE[id]&&inScope(id)&&terms.every(t=>SECS[id].nt.includes(t)));
+  const btitles=BOOKS?Object.keys(BOOKS.pieces).filter(id=>!BOOKS.pieces[id].an&&terms.every(t=>BOOKS.pieces[id].nt.includes(t))):[];
   // بحث بالنطق (قبطي مكتوب بحروف عربي أو إنجليزي)
   let sound=[];
   if(!isCopQ){
     const sk=skelQuery(qRaw);
     if(sk.length>=4) for(const e of INDEX){
-      if(!e.sk||seen.has(e.id+"|"+e.i)||!WHERE[e.id]||!inScope(e.id)) continue;
+      if(!e.sk||seen.has((e.bk?"b":"")+e.id+"|"+e.i)||!ok(e)) continue;
       let p=-1, pos=-1;
       while((p=e.sk.k.indexOf(sk,p+1))>-1){ if(e.sk.st.has(p)){pos=p;break;} }
       if(pos>-1) sound.push({e,pos});
@@ -455,18 +544,19 @@ function search(qRaw){
     sound.sort((x,y)=>x.pos-y.pos);
   }
   let h="";
-  const total=exact.length+sound.length+titles.length;
+  const total=exact.length+sound.length+titles.length+btitles.length;
   if(!total){ box.innerHTML=`<div class="scount">مفيش نتايج لـ «${esc(qRaw.trim())}». جرّب كلمة واحدة أو جزء من الكلمة.</div>`+tipsHTML(true); return; }
   h+=`<div class="scount">${num(total)} نتيجة</div>`;
   for(const id of titles.slice(0,8)) h+=hitHTML(id,null,`<div class="hx">${hl(SECS[id].t,normMap(SECS[id].t),terms)}</div>`,"اسم اللحن");
+  for(const id of btitles.slice(0,12)) h+=bHitHTML(id,null,`<div class="hx">${hl(BOOKS.pieces[id].t,normMap(BOOKS.pieces[id].t),terms)}</div>`,"اسم القطعة");
   const MAX=150;
   for(const {e,lang} of exact.slice(0,MAX)){
     const txt=lang==="c"?`<div class="hx c" lang="cop">${hl(e.c,e.nc,terms)}</div>`
       :lang==="t"?`<div class="hx t">${hl(e.t,e.nt,terms)}</div><div class="hx">${esc(e.a)}</div>`
       :`<div class="hx">${hl(e.a,e.na,terms)}</div>`;
-    h+=hitHTML(e.id,e.i,txt,lang==="t"?"قبطي معرّب":"");
+    h+=(e.bk?bHitHTML:hitHTML)(e.id,e.i,txt,lang==="t"?"قبطي معرّب":"");
   }
-  for(const {e} of sound.slice(0,40)) h+=hitHTML(e.id,e.i,`<div class="hx t">${esc(e.t)}</div><div class="hx">${esc(e.a)}</div>`,"قريب من النطق");
+  for(const {e} of sound.slice(0,40)) h+=(e.bk?bHitHTML:hitHTML)(e.id,e.i,`<div class="hx t">${esc(e.t)}</div><div class="hx">${esc(e.a)}</div>`,"قريب من النطق");
   if(exact.length>MAX) h+=`<div class="scount">وفيه ${num(exact.length-MAX)} نتيجة كمان — زوّد كلمة عشان تضيّق البحث.</div>`;
   box.innerHTML=h;
 }
@@ -477,6 +567,10 @@ function daysLabel(id){
 }
 function hitHTML(id,i,body,tag){
   return `<button class="hit" data-id="${id}" data-i="${i==null?"":i}"><div><span class="ht">${esc(SECS[id].t)}</span>${tag?`<span class="tag">${tag}</span>`:""}<span class="hd">${daysLabel(id)}</span></div>${body}</button>`;
+}
+function bHitHTML(id,i,body,tag){
+  const p=BOOKS.pieces[id];
+  return `<button class="hit" data-b="1" data-id="${id}" data-i="${i==null?"":i}"><div><span class="ht">${esc(p.t)}</span>${tag?`<span class="tag">${tag}</span>`:""}<span class="hd">📖 ${pMeta(p)}</span></div>${body}</button>`;
 }
 function tipsHTML(short){
   const ex=["تين ثينو","قوموا يا بني النور","العليقة","شيري ني ماريا","آموينى تيرو","السلام لك يا مريم","إبصالية واطس","طرح"];
@@ -489,13 +583,15 @@ function closeSearch(){ $("#search").classList.remove("open"); document.body.sty
 /* ---------- الأحداث ---------- */
 function setupUI(){
   $("#days").innerHTML=AR_DAYS.map((n,w)=>`<button data-w="${w}">${n}${w===today.getDay()?'<i class="now"></i>':""}</button>`).join("");
-  $("#days").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.day=+b.dataset.w;closePanels();render();scrollTo(0,0);};
+  $("#days").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.day=+b.dataset.w;if(S.view!=="day"){S.view="day";history.pushState({v:"day"},"","#");}closePanels();render();scrollTo(0,0);};
+  $("#bLib").onclick=()=>{ if(S.view==="day") openLib(); else { S.view="day"; history.pushState({v:"day"},"","#"); render(); scrollTo(0,0);} };
+  addEventListener("popstate",e=>{ const st=e.state||{v:"day"}; S.view=st.v||"day"; if(st.id) S.pid=st.id; closeSearch(); render(); scrollTo(0,0); });
   const sub=`${AR_DAYS[today.getDay()]} ${num(cd.d)} ${C_MONTHS[cd.m-1]} ${num(cd.y)}`+(cd.m===4?` · الأسبوع ${WEEKS[autoWeek-1]}`:"");
   $("#cdate").textContent=sub;
   const toggle=(btn,p)=>{const open=!$(p).classList.contains("open");closePanels();if(open){$(p).classList.add("open");$(btn).classList.add("on");}};
   $("#bToc").onclick=()=>toggle("#bToc","#pToc");
   $("#bSet").onclick=()=>toggle("#bSet","#pSet");
-  $("#toc").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();closePanels();jump(a.dataset.id);};
+  $("#toc").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();closePanels();if(a.dataset.pid) openPiece(a.dataset.pid); else jump(a.dataset.id);};
   document.querySelectorAll(".pills[data-k]").forEach(p=>p.onclick=e=>{
     const b=e.target.closest("button"); if(!b) return; const k=p.dataset.k; S[k]=b.dataset.v;
     if(k!=="scope") store.set({lang:"lang2",lay:"lay2"}[k]||k,S[k]);
@@ -511,6 +607,8 @@ function setupUI(){
     const c=e.target.closest(".chips button"); if(c){$("#q").value=c.textContent;search(c.textContent);return;}
     const h=e.target.closest(".hit"); if(!h) return;
     const id=h.dataset.id, i=h.dataset.i===""?null:+h.dataset.i, ws=WHERE[id]||[];
+    if(h.dataset.b){ closeSearch(); openPiece(id,i); return; }
+    if(S.view!=="day"){ S.view="day"; history.pushState({v:"day"},"","#"); render(); }
     const pick=ws.find(x=>x.w===S.day&&(S.day!==6||SECS[id].k!=="exposition"||x.wk===S.week))||ws[0];
     closeSearch();
     if(pick&&(pick.w!==S.day||(pick.w===6&&SECS[id].k==="exposition"&&pick.wk!==S.week))){S.day=pick.w;if(pick.w===6&&SECS[id].k==="exposition")S.week=pick.wk;render();}
@@ -533,14 +631,21 @@ function onScroll(){
   clearTimeout(saveT); saveT=setTimeout(()=>{
     if(scrollY<300) return;
     const y=160, el=document.elementFromPoint(innerWidth/2,y)?.closest(".ln");
-    if(el){const m=el.id.match(/^l-(.+)-(\d+)$/); if(m) store.set("last_"+S.day,{id:m[1],i:+m[2]});}
+    if(el&&S.view==="day"){const m=el.id.match(/^l-(.+)-(\d+)$/); if(m) store.set("last_"+S.day,{id:m[1],i:+m[2]});}
   },400);
 }
 
 /* ---------- البداية ---------- */
 setupUI(); applyView();
-fetch("data.json").then(r=>r.json()).then(d=>{
+const booksP=fetch("books.json").then(r=>r.json()).catch(()=>null);
+fetch("data.json").then(r=>r.json()).then(async d=>{
   DATA=d; SECS=d.sections; buildWhere(); buildIndex(); render();
+  BOOKS=await booksP;
+  if(BOOKS){ buildIndex(); if($("#search").classList.contains("open")) search($("#q").value);
+    const m=location.hash.match(/^#p=(\w+)/);
+    if(m&&BOOKS.pieces[m[1]]){ S.pid=m[1]; S.view="piece"; if(!BOOKS.order[S.bk].includes(S.pid)) S.bk=BOOKS.order.k.includes(S.pid)?"k":"d"; }
+    else if(location.hash==="#lib") S.view="lib";
+    render(); }
   if(location.hash.startsWith("#q=")){ $("#q").value=decodeURIComponent(location.hash.slice(3)); openSearch(); }
 }).catch(()=>{$("#main").innerHTML='<div class="loading">حصلت مشكلة في تحميل النصوص. اتأكد من النت وافتح الصفحة تاني.</div>';});
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
