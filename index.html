@@ -502,6 +502,7 @@ function normAr(ch){
   if(AR_DIAC.test(ch)) return "";
   if("أإآٱ".includes(ch)) return "ا";
   if(ch==="ى") return "ي"; if(ch==="ة") return "ه"; if(ch==="ؤ") return "و"; if(ch==="ئ") return "ي";
+  if(ch==="ذ") return "ز";
   return ch;
 }
 function isMark(ch){const c=ch.charCodeAt(0);return (c>=0x300&&c<=0x36F)||(c>=0xFE20&&c<=0xFE2F);}
@@ -622,9 +623,13 @@ function search(qRaw){
         if(!ok(e)) continue; const key=(e.bk?"b":"")+e.id+"|"+e.i; if(seen.has(key)) continue;
         for(const [lang,hay] of [["a",e.na],["t",e.nt]]){
           if(!hay) continue;
-          if(alts.every(a=>a.some(w=>hay.n.includes(w)))){ exact.push({e,score:-1,lang,fz:1}); seen.add(key); break; }
+          if(alts.every(a=>a.some(w=>hay.n.includes(w)))){
+            // الأقرب في الكتابة يطلع الأول
+            let sc=0; terms.forEach((t,k)=>{ if(hay.n.includes(t)) sc+=10; else { let best=9; for(const w of alts[k]) if(w!==t&&hay.n.includes(w)) best=Math.min(best,editDist(t,w,3)); sc-=best; } });
+            exact.push({e,score:sc-100,lang,fz:1}); seen.add(key); break; }
         }
       }
+      exact.sort((x,y)=>y.score-x.score);
     }
   }
   // عناوين الألحان
