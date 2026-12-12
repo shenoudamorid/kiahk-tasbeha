@@ -967,8 +967,9 @@ function setupExtras(){
 
 /* ---------- البداية ---------- */
 setupUI(); setupExtras(); applyView();
-const booksP=fetch("books.json").then(r=>r.json()).catch(()=>null);
-fetch("data.json").then(r=>r.json()).then(async d=>{
+const APPV="11";
+const booksP=fetch("books.json?v="+APPV,{cache:"no-cache"}).then(r=>r.json()).catch(()=>null);
+fetch("data.json?v="+APPV,{cache:"no-cache"}).then(r=>r.json()).then(async d=>{
   DATA=d; SECS=d.sections; buildWhere(); buildIndex(); render();
   BOOKS=await booksP;
   if(BOOKS){ mineInject(); buildIndex(); if($("#search").classList.contains("open")) search($("#q").value);
