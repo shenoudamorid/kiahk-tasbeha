@@ -38,7 +38,7 @@
     --accent:#d39a7e; --gold:#c4a468; --tint:#1d1a17; --line:#2c2723; --mark:#6b5320; --tr:#cdb88f;
   }
   *{box-sizing:border-box}
-  html{scroll-padding-top:150px; background:var(--bar)}
+  html{scroll-padding-top:190px; background:var(--bar)}
   body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-text-size-adjust:100%}
   button,input{font-family:inherit; color:inherit}
   button{cursor:pointer; -webkit-tap-highlight-color:transparent}
@@ -70,6 +70,11 @@
   @media (max-width:520px){ .seg button{flex:1 1 0; min-width:0; padding:8px 1px; font-size:14.5px} }
   .seg button.on{opacity:1; background:var(--bg); color:var(--accent); font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .seg button .now{display:block; height:4px; width:4px; border-radius:50%; background:var(--gold); margin:2px auto 0}
+  #cur{display:none; width:100%; max-width:760px; margin:7px auto 0; border:0; background:transparent; text-align:center; padding:2px 6px;
+    font-size:15px; color:var(--accent); font-weight:700; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #cur.show{display:block}
+  #cur small{font-weight:400; color:var(--soft); font-size:12.5px; margin-inline-start:6px}
+  #toc a.now{background:var(--tint); border-radius:8px}
   .progress{position:absolute; bottom:-1px; right:0; height:2px; background:var(--gold); width:0}
 
   .panel{
@@ -101,13 +106,13 @@
   .summary .pills{justify-content:center; margin-top:8px}
   .resume{margin-top:10px; border:1px dashed var(--gold); background:transparent; border-radius:999px; padding:5px 14px; font-size:14px; color:var(--gold)}
 
-  .sec{margin:30px 0 0; scroll-margin-top:150px}
+  .sec{margin:30px 0 0; scroll-margin-top:190px}
   .sec h2{margin:0 0 6px; text-align:center; font-weight:700; font-size:calc(var(--fs) * 1.05); color:var(--accent)}
   .sec .kind{display:block; text-align:center; font-size:13px; color:var(--soft); margin-bottom:12px}
   .note{font-size:13.5px; color:var(--soft); text-align:center; margin:-4px 0 10px}
   .ln{
     display:grid; grid-template-columns:1fr; gap:4px 16px; padding:9px 6px; border-radius:10px;
-    border-bottom:1px solid var(--line); scroll-margin-top:160px;
+    border-bottom:1px solid var(--line); scroll-margin-top:200px;
   }
   .ln:last-child{border-bottom:0}
   .ln.two .lt{order:-1}
@@ -253,6 +258,7 @@
     <button class="icon" id="bSet" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
   </div>
   <div class="seg" id="days"></div>
+  <button id="cur" aria-label="القطعة الحالية"><span id="curT"></span><small id="curK"></small></button>
   <div class="panel" id="pToc"><div id="favBox"></div><h3>فهرس التسبحة</h3><div id="toc"></div></div>
   <div class="panel" id="pSet">
     <h3>طريقة العرض</h3>
@@ -681,6 +687,7 @@ function setupUI(){
   $("#cdate").textContent=sub;
   const toggle=(btn,p)=>{const open=!$(p).classList.contains("open");closePanels();if(open){$(p).classList.add("open");$(btn).classList.add("on");}};
   $("#bToc").onclick=()=>toggle("#bToc","#pToc");
+  $("#cur").onclick=()=>{ toggle("#bToc","#pToc"); const a=document.querySelector("#toc a.now"); if(a) a.scrollIntoView({block:"center"}); };
   $("#bSet").onclick=()=>toggle("#bSet","#pSet");
   $("#toc").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();closePanels();if(a.dataset.pid) openPiece(a.dataset.pid); else jump(a.dataset.id);};
   document.querySelectorAll(".pills[data-k]").forEach(p=>p.onclick=e=>{
@@ -717,7 +724,23 @@ function setupUI(){
 }
 function closePanels(){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("open"));$("#bToc").classList.remove("on");$("#bSet").classList.remove("on");}
 let saveT;
+let curRaf=0;
+function updateCur(){
+  curRaf=0;
+  const hb=document.querySelector("header").getBoundingClientRect().bottom;
+  let sec=null;
+  for(const el of document.querySelectorAll("#main .sec")){ const r=el.getBoundingClientRect(); if(r.top<=hb+40) sec=el; else break; }
+  const c=$("#cur");
+  if(!sec||$("#search").classList.contains("open")){ c.classList.remove("show"); return; }
+  const h2=sec.querySelector("h2"), kind=sec.querySelector(".kind");
+  $("#curT").textContent="📍 "+(h2?.firstChild?.textContent||"");
+  $("#curK").textContent=(kind?.firstChild?.textContent||"").trim();
+  c.classList.add("show");
+  const id=sec.id.replace(/^s-b-/,"").replace(/^s-/,"");
+  document.querySelectorAll("#toc a").forEach(a=>a.classList.toggle("now",(a.dataset.pid||a.dataset.id)===id));
+}
 function onScroll(){
+  if(!curRaf) curRaf=requestAnimationFrame(updateCur);
   const h=document.documentElement, max=h.scrollHeight-innerHeight;
   $("#prog").style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%";
   $("#top").classList.toggle("show",scrollY>900);
