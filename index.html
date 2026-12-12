@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1715">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تسبحة كيهك">
+<meta name="description" content="تسبحة شهر كيهك — الإبصلمودية الكيهكية بالقبطي والعربي، مع بحث سريع بأي كلمة أو جملة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var t=JSON.parse(localStorage.getItem("ky_theme"));if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<title>تسبحة كيهك — قبطي وعربي</title>
+<link rel="preload" href="fonts/coptic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+  @font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+  @font-face{font-family:"Noto Sans Coptic";font-display:swap;src:url(fonts/coptic.woff2) format("woff2");unicode-range:U+0300-0302,U+0304-0305,U+0307-0308,U+0311,U+0323,U+033F,U+035E,U+0361,U+0374-0375,U+03E2-03EF,U+1DCD,U+2010,U+2053,U+2056,U+2058-2059,U+25CC,U+2C80-2CFF,U+2E17,U+2E33-2E34,U+FE24-FE26}
+  @font-face{font-family:"Noto Sans Coptic";font-display:swap;src:url(fonts/coptic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  :root{
+    --fs:21px;
+    --font:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+    --cfont:"Noto Sans Coptic","Antinoou","New Athena Unicode",sans-serif;
+  }
+  html[data-theme="sepia"]{
+    --bg:#f3ead7; --bar:#efe4cd; --ink:#3a3026; --soft:#8a7a66;
+    --accent:#8c3b2e; --gold:#a8843f; --tint:#ebe0c7; --line:#dccfb2; --mark:#f0d58a;
+  }
+  html[data-theme="light"]{
+    --bg:#fbfaf7; --bar:#f4f2ec; --ink:#26231f; --soft:#857d72;
+    --accent:#8a2f2f; --gold:#a07a35; --tint:#f1eee6; --line:#e4dfd4; --mark:#f6e19a;
+  }
+  html[data-theme="dark"]{
+    --bg:#131110; --bar:#1a1715; --ink:#d6cdbf; --soft:#8c8275;
+    --accent:#d39a7e; --gold:#c4a468; --tint:#1d1a17; --line:#2c2723; --mark:#6b5320;
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:150px; background:var(--bar)}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-text-size-adjust:100%}
+  button,input{font-family:inherit; color:inherit}
+  button{cursor:pointer; -webkit-tap-highlight-color:transparent}
+
+  header{
+    position:sticky; top:0; z-index:20; background:var(--bar);
+    border-bottom:1px solid var(--line);
+    padding:8px 14px 10px; padding-top:max(8px, env(safe-area-inset-top));
+  }
+  .row{display:flex; align-items:center; justify-content:space-between; gap:6px; max-width:760px; margin:0 auto}
+  .icon{
+    width:40px; height:40px; border-radius:50%; border:0; background:transparent;
+    font-size:20px; display:grid; place-items:center; color:var(--ink); flex:none;
+  }
+  .icon:active,.icon.on{background:var(--tint)}
+  .icon svg{width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round}
+  .date{text-align:center; flex:1; line-height:1.45; min-width:0}
+  .date .d{font-size:18px; font-weight:700; color:var(--accent)}
+  .date .s{font-size:13px; opacity:.75}
+  .seg{
+    display:flex; background:var(--tint); border-radius:12px; padding:4px;
+    max-width:760px; margin:8px auto 0; overflow-x:auto; scrollbar-width:none;
+  }
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{
+    flex:1 0 auto; border:0; background:transparent; border-radius:9px;
+    padding:8px 6px; font-size:16px; opacity:.75; white-space:nowrap;
+  }
+  @media (max-width:520px){ .seg button{flex:1 1 0; min-width:0; padding:8px 1px; font-size:14.5px} }
+  .seg button.on{opacity:1; background:var(--bg); color:var(--accent); font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .seg button .now{display:block; height:4px; width:4px; border-radius:50%; background:var(--gold); margin:2px auto 0}
+  .progress{position:absolute; bottom:-1px; right:0; height:2px; background:var(--gold); width:0}
+
+  .panel{
+    display:none; max-width:760px; margin:10px auto 0; padding:12px 14px;
+    background:var(--bg); border:1px solid var(--line); border-radius:14px;
+    max-height:70vh; overflow:auto;
+  }
+  .panel.open{display:block}
+  .panel h3{margin:4px 0 8px; font-size:16px; color:var(--accent)}
+  .opt{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0; flex-wrap:wrap}
+  .opt > span{font-size:15px; color:var(--soft)}
+  .pills{display:flex; gap:6px; flex-wrap:wrap}
+  .pills button{border:1px solid var(--line); background:transparent; border-radius:999px; padding:5px 13px; font-size:15px}
+  .pills button.on{border-color:var(--accent); color:var(--accent); font-weight:700}
+  .hint{font-size:13.5px; color:var(--soft); line-height:1.8; margin:4px 0 6px}
+  .hint a{color:var(--accent)}
+  .sep{height:1px; background:var(--line); margin:10px 0}
+  #toc a{
+    display:flex; justify-content:space-between; gap:8px; padding:9px 6px; color:var(--ink); text-decoration:none;
+    border-bottom:1px solid var(--line); font-size:16px;
+  }
+  #toc a small{color:var(--soft); font-size:12.5px; white-space:nowrap}
+  .ky{color:var(--gold); font-size:12px; border:1px solid var(--gold); border-radius:999px; padding:0 7px; margin-inline-start:6px; white-space:nowrap; vertical-align:middle}
+
+  main{max-width:760px; margin:0 auto; padding:16px 18px 80px}
+  .summary{text-align:center; padding:12px 10px 16px; border-bottom:1px solid var(--line); line-height:1.9}
+  .summary .t{font-size:20px; font-weight:700; color:var(--accent)}
+  .summary .m{font-size:14px; color:var(--soft)}
+  .summary .pills{justify-content:center; margin-top:8px}
+  .resume{margin-top:10px; border:1px dashed var(--gold); background:transparent; border-radius:999px; padding:5px 14px; font-size:14px; color:var(--gold)}
+
+  .sec{margin:30px 0 0; scroll-margin-top:150px}
+  .sec h2{margin:0 0 6px; text-align:center; font-weight:700; font-size:calc(var(--fs) * 1.05); color:var(--accent)}
+  .sec .kind{display:block; text-align:center; font-size:13px; color:var(--soft); margin-bottom:12px}
+  .note{font-size:13.5px; color:var(--soft); text-align:center; margin:-4px 0 10px}
+  .ln{
+    display:grid; grid-template-columns:1fr; gap:4px 18px; padding:9px 8px; border-radius:10px;
+    border-bottom:1px solid var(--line); scroll-margin-top:160px;
+  }
+  .ln:last-child{border-bottom:0}
+  body.side .ln.two{grid-template-columns:1fr 1fr}
+  body.side .ln.two .ar{order:-1}
+  .ar{font-size:var(--fs); line-height:1.95; white-space:pre-line}
+  .cop{font-family:var(--cfont); font-size:calc(var(--fs) * .9); line-height:1.85; direction:ltr; text-align:left; white-space:pre-line; color:var(--ink); opacity:.92}
+  body:not(.side) .ln.two .cop{padding-bottom:4px}
+  body.only-ar .cop, body.only-cop .ln.two .ar{display:none}
+  body.only-cop .ln.two{grid-template-columns:1fr !important}
+  .pl{color:var(--gold); font-weight:700}
+  .flash{animation:fl 2.4s ease}
+  @keyframes fl{0%,40%{background:var(--mark)} 100%{background:transparent}}
+  mark{background:var(--mark); color:inherit; border-radius:3px; padding:0 1px}
+
+  /* البحث */
+  #search{
+    position:fixed; inset:0; z-index:40; background:var(--bg); display:none; flex-direction:column;
+  }
+  #search.open{display:flex}
+  .sbar{background:var(--bar); border-bottom:1px solid var(--line); padding:10px 14px; padding-top:max(10px, env(safe-area-inset-top))}
+  .sbar .row{gap:8px}
+  .sin{
+    flex:1; display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--line);
+    border-radius:12px; padding:0 12px;
+  }
+  .sin:focus-within{border-color:var(--accent)}
+  .sin input{flex:1; border:0; outline:0; background:transparent; font-size:18px; padding:11px 0; min-width:0}
+  .sin svg{width:19px; height:19px; stroke:var(--soft); fill:none; stroke-width:2; flex:none}
+  .sopts{max-width:760px; margin:8px auto 0; display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .sopts .pills button{font-size:14px; padding:4px 11px}
+  #sres{flex:1; overflow:auto; padding:6px 14px 40px}
+  .sres-in{max-width:760px; margin:0 auto}
+  .scount{font-size:13.5px; color:var(--soft); padding:8px 2px}
+  .hit{display:block; width:100%; text-align:right; background:transparent; border:0; border-bottom:1px solid var(--line); padding:11px 4px}
+  .hit:active{background:var(--tint)}
+  .hit .ht{font-size:14px; color:var(--accent); font-weight:700}
+  .hit .hd{font-size:12.5px; color:var(--soft); margin-inline-start:6px; font-weight:400}
+  .hit .hx{font-size:17px; line-height:1.85; margin-top:2px}
+  .hit .hx.c{font-family:var(--cfont); direction:ltr; text-align:left; font-size:15.5px}
+  .hit .tag{font-size:11.5px; color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:0 7px; margin-inline-start:6px}
+  .tips{color:var(--soft); font-size:15px; line-height:2; padding:14px 4px}
+  .tips b{color:var(--ink)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+  .chips button{border:1px solid var(--line); background:var(--tint); border-radius:999px; padding:5px 13px; font-size:15px}
+  .chips button.c{font-family:var(--cfont); direction:ltr}
+
+  #top{
+    position:fixed; left:16px; bottom:max(18px, env(safe-area-inset-bottom)); z-index:15;
+    width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--bar);
+    display:none; place-items:center; font-size:20px; box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+  #top.show{display:grid}
+  footer{max-width:760px; margin:40px auto 0; padding:16px 18px 40px; text-align:center; font-size:13px; color:var(--soft); line-height:1.9; border-top:1px solid var(--line)}
+  footer a{color:var(--accent)}
+  .loading{text-align:center; padding:60px 0; color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <button class="icon" id="bToc" aria-label="الفهرس"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <div class="date"><div class="d">تسبحة كيهك</div><div class="s" id="cdate"></div></div>
+    <button class="icon" id="bSearch" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button class="icon" id="bSet" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+  </div>
+  <div class="seg" id="days"></div>
+  <div class="panel" id="pToc"><h3>فهرس التسبحة</h3><div id="toc"></div></div>
+  <div class="panel" id="pSet">
+    <h3>طريقة العرض</h3>
+    <div class="opt"><span>اللغة</span><div class="pills" data-k="lang">
+      <button data-v="both">قبطي وعربي</button><button data-v="ar">عربي بس</button><button data-v="cop">قبطي بس</button></div></div>
+    <div class="opt"><span>ترتيب العمودين</span><div class="pills" data-k="lay">
+      <button data-v="auto">تلقائي</button><button data-v="side">جنب بعض</button><button data-v="stack">تحت بعض</button></div></div>
+    <div class="opt"><span>حجم الخط</span><div class="pills" data-k="fs">
+      <button data-v="17">صغير</button><button data-v="21">متوسط</button><button data-v="25">كبير</button><button data-v="30">كبير جدًا</button></div></div>
+    <div class="opt"><span>الألوان</span><div class="pills" data-k="theme">
+      <button data-v="dark">ليلي</button><button data-v="sepia">ورقي</button><button data-v="light">فاتح</button></div></div>
+    <div class="opt"><span>إضافات كيهك</span><div class="pills" data-k="ky">
+      <button data-v="1">تظهر</button><button data-v="0">التسبحة السنوية بس</button></div></div>
+    <div class="sep"></div>
+    <p class="hint">التسبحة بتتصلّى حسب اليوم: الأحد والإثنين والتلات بلحن <b>آدام</b>، والأربع والخميس والجمعة والسبت بلحن <b>واطس</b>. تسبحة ليلة الأحد (السهرة الكيهكية) بتتصلّى مساء السبت، فاختار «الأحد».</p>
+    <p class="hint">المحتوى: التسبحة السنوية كاملة للسبع أيام، ومعاها إضافات شهر كيهك المتاحة (إبصاليات ومدائح آدام وواطس، العليقة، ثيئوطوكية السبت الكيهكية، وطرح كل أسبوع من الأربع أسابيع). ذكصولوجيات كيهك وطروحات كل قطعة من الثيئوطوكيات لسه مش متضافة.</p>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<main id="main"><div class="loading">جاري التحميل…</div></main>
+<footer>
+  النصوص القبطية والعربية من مكتبة <a href="https://tasbeha.org/hymn_library" target="_blank" rel="noopener">Tasbeha.org</a>
+  عن طريق مشروع <a href="https://github.com/abanobmikaeel/coptic.io" target="_blank" rel="noopener">coptic.io</a>.<br>
+  بيشتغل من غير نت بعد أول فتحة. لو لقيت غلط في نص، ابعتهولي.
+</footer>
+<button id="top" aria-label="لفوق">↑</button>
+
+<div id="search" role="dialog" aria-label="بحث في التسبحة">
+  <div class="sbar">
+    <div class="row">
+      <div class="sin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="اكتب كلمة أو جملة بتتقال…" autocomplete="off" enterkeyhint="search"></div>
+      <button class="icon" id="sClose" aria-label="قفل">✕</button>
+    </div>
+    <div class="sopts">
+      <div class="pills" data-k="scope"><button data-v="all">كل الأيام</button><button data-v="day">اليوم المفتوح</button></div>
+    </div>
+  </div>
+  <div id="sres"><div class="sres-in" id="sresIn"></div></div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem("ky_"+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+             set(k,v){try{localStorage.setItem("ky_"+k,JSON.stringify(v));}catch(e){}}};
+const AR_DAYS=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const C_MONTHS=["توت","بابه","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى","النسيء"];
+const KINDS={opening:"افتتاح",canticle:"هوس",lobsh:"لبش",psali:"إبصالية / مديح",commemoration:"مجمع",doxology:"ذكصولوجية",
+  theotokia:"ثيئوطوكية",gospel:"إنجيل",difnar:"دفنار",exposition:"طرح",litany:"طلبة",conclusion:"ختام"};
+const WEEKS=["الأول","التاني","التالت","الرابع"];
+const num=n=>Number(n).toLocaleString("ar-EG",{useGrouping:false});
+
+/* ---------- التقويم القبطي ---------- */
+function copticDate(dt){
+  const g=Math.round(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5)+2440588;
+  const E=1825030, y=Math.floor((4*(g-E)+1463)/1461);
+  const doy=g-(E+365*(y-1)+Math.floor(y/4));
+  return {y, m:Math.floor(doy/30)+1, d:doy%30+1};
+}
+const today=new Date(), cd=copticDate(today);
+const autoWeek = cd.m===4 ? Math.min(4,Math.ceil(cd.d/7)) : 1;
+
+/* ---------- الحالة ---------- */
+const S={
+  day: today.getDay(),
+  week: autoWeek,
+  lang: store.get("lang","both"),
+  lay: store.get("lay","auto"),
+  fs: store.get("fs","21"),
+  theme: store.get("theme","dark"),
+  ky: store.get("ky","1"),
+  scope: "all",
+};
+let DATA=null, SECS=null, WHERE=null, INDEX=null;
+
+/* ---------- تركيب التسبحة ---------- */
+function compose(w, week, ky){
+  const day=DATA.days.find(d=>d.w===w);
+  let order;
+  if(ky==="1" && w===6){
+    order=DATA.kiahk.saturdayOrder.map(id=>id==="exposition"?DATA.kiahk.expositions[week-1]:id);
+  }else{
+    order=[...day.order];
+    if(ky==="1") for(const a of DATA.kiahk.additions){
+      if(!a.weekdays.includes(w)) continue;
+      const i=order.indexOf(a.before||a.after); if(i<0) continue;
+      order.splice(a.before?i:i+1,0,a.section);
+    }
+  }
+  // قطع 16–18 من ثيئوطوكية الأحد بتتقال من القيامة لآخر هاتور بس
+  if(ky==="1") order=order.filter(id=>SECS[id].av!=="resurrection-through-hathor");
+  return {day, order};
+}
+function buildWhere(){ // كل جزء بيتقال في أنهي يوم/أسبوع
+  WHERE={};
+  for(let w=0;w<7;w++) for(let wk=1;wk<=4;wk++){
+    if(wk>1 && w!==6) continue;
+    for(const id of compose(w,wk,S.ky).order){
+      (WHERE[id]=WHERE[id]||[]);
+      if(!WHERE[id].some(x=>x.w===w)) WHERE[id].push({w,wk});
+    }
+  }
+}
+
+/* ---------- العرض ---------- */
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function plus(html){return html.replace(/\s+\+\s+/g,"\n+ ").replace(/(^|\n)\+\s*/g,'$1<span class="pl">✚ </span>');}
+function render(){
+  const {day,order}=compose(S.day,S.week,S.ky);
+  const isSat=S.day===6, kyOn=S.ky==="1";
+  const tune=day.tune==="adam"?"آدام":"واطس";
+  const kind=isSat?"تسبحة عشية":"تسبحة نصف الليل";
+  let h=`<div class="summary"><div class="t">${kind} ليوم ${AR_DAYS[S.day]}${kyOn?" في شهر كيهك":""}</div>
+    <div class="m">لحن ${tune} · ${num(order.length)} جزء</div>`;
+  if(isSat && kyOn){
+    h+=`<div class="pills" id="weeks">${WEEKS.map((n,i)=>`<button data-w="${i+1}" class="${S.week===i+1?"on":""}">الأسبوع ${n}</button>`).join("")}</div>
+        <div class="m" style="margin-top:4px">الأسبوع بيغيّر الطرح بس</div>`;
+  }
+  const last=store.get("last_"+S.day,null);
+  if(last && order.includes(last.id)) h+=`<button class="resume" data-id="${last.id}" data-i="${last.i||0}">كمّل من: ${esc(SECS[last.id].t)}</button>`;
+  h+=`</div>`;
+  for(const id of order){
+    const s=SECS[id];
+    h+=`<section class="sec" id="s-${id}"><h2>${esc(s.t)}${s.ky?'<span class="ky">كيهكي</span>':""}</h2><span class="kind">${KINDS[s.k]||""}</span>`;
+    if(!s.cop.length && S.lang==="cop") h+=`<div class="note">الجزء ده بيتقال بالعربي بس</div>`;
+    s.ar.forEach((a,i)=>{
+      const c=s.cop[i];
+      h+=`<div class="ln${c?" two":""}" id="l-${id}-${i}">${c?`<div class="cop" lang="cop">${plus(esc(c))}</div>`:""}<div class="ar">${plus(esc(a))}</div></div>`;
+    });
+    h+=`</section>`;
+  }
+  $("#main").innerHTML=h;
+  $("#toc").innerHTML=order.map(id=>`<a href="#s-${id}" data-id="${id}"><span>${esc(SECS[id].t)}${SECS[id].ky?'<span class="ky">كيهكي</span>':""}</span><small>${KINDS[SECS[id].k]||""}</small></a>`).join("");
+  document.querySelectorAll("#days button").forEach(b=>b.classList.toggle("on",+b.dataset.w===S.day));
+  const wb=$("#weeks"); if(wb) wb.onclick=e=>{const b=e.target.closest("button");if(!b)return;S.week=+b.dataset.w;render();};
+  const rb=$(".resume"); if(rb) rb.onclick=()=>jump(rb.dataset.id,+rb.dataset.i);
+  onScroll();
+}
+function applyView(){
+  const b=document.body;
+  b.classList.toggle("only-ar",S.lang==="ar");
+  b.classList.toggle("only-cop",S.lang==="cop");
+  const side=S.lay==="side"||(S.lay==="auto"&&innerWidth>=700);
+  b.classList.toggle("side",side&&S.lang==="both");
+  document.documentElement.style.setProperty("--fs",S.fs+"px");
+  document.documentElement.dataset.theme=S.theme;
+  const tc={dark:"#1a1715",sepia:"#efe4cd",light:"#f4f2ec"}[S.theme];
+  document.querySelector('meta[name="theme-color"]').content=tc;
+  document.querySelectorAll(".pills[data-k]").forEach(p=>p.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===String(S[p.dataset.k]))));
+}
+function jump(id,i){
+  const el=document.getElementById(i!=null?`l-${id}-${i}`:`s-${id}`)||document.getElementById(`s-${id}`);
+  if(!el) return;
+  el.scrollIntoView({block:i!=null?"center":"start"});
+  if(i!=null){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
+}
+
+/* ---------- البحث ---------- */
+const AR_DIAC=/[ؐ-ًؚ-ٰٟۖ-ۭـ]/;
+function normAr(ch){
+  if(AR_DIAC.test(ch)) return "";
+  if("أإآٱ".includes(ch)) return "ا";
+  if(ch==="ى") return "ي"; if(ch==="ة") return "ه"; if(ch==="ؤ") return "و"; if(ch==="ئ") return "ي";
+  return ch;
+}
+function isMark(ch){const c=ch.charCodeAt(0);return (c>=0x300&&c<=0x36F)||(c>=0xFE20&&c<=0xFE2F);}
+// نسخة مبسطة من النص + خريطة لمكان كل حرف في الأصل (عشان نلوّن الكلمة)
+function normMap(s){
+  let n="", map=[], sp=true;
+  for(let i=0;i<s.length;i++){
+    let ch=s[i];
+    if(isMark(ch)) continue;
+    ch=normAr(ch).toLowerCase();
+    if(!ch) continue;
+    if(/[\s.,،:;؛"'«»()\[\]+\-–—!؟?\/…*]/.test(ch)){ if(!sp){n+=" ";map.push(i);sp=true;} continue; }
+    n+=ch; map.push(i); sp=false;
+  }
+  return {n,map};
+}
+const norm=s=>normMap(s).n.trim();
+// هيكل الحروف الساكنة عشان تدوّر على القبطي بالحروف العربي أو الإنجليزي زي ما بتسمعه
+const CK={"ⲃ":"B","ⲡ":"B","ⲫ":"B","ϥ":"B","ⲅ":"K","ⲕ":"K","ϧ":"K","ϫ":"K","ⲭ":"K","ⲇ":"T","ⲧ":"T","ⲑ":"T","ϯ":"T",
+  "ⲍ":"S","ⲥ":"S","ϣ":"S","ϭ":"S","ⲝ":"KS","ⲯ":"BS","ⲗ":"L","ⲙ":"M","ⲛ":"N","ⲣ":"R","ϩ":"H"};
+const CV="ⲁⲉⲏⲓⲟⲩⲱ";
+function skelCop(s){
+  s=norm(s); let o="", starts=[0];
+  for(let i=0;i<s.length;i++){
+    const ch=s[i], nx=s[i+1]||"", pv=s[i-1]||"";
+    if(ch===" "){ if(o.length&&starts[starts.length-1]!==o.length) starts.push(o.length); continue; }
+    if(CV.includes(ch)){ if(ch==="ⲩ"&&(pv==="ⲁ"||pv==="ⲉ")) o+="B"; continue; }
+    if(ch==="ⲭ"&&"ⲉⲏⲓⲩ".includes(nx)){o+="S";continue;}
+    if(ch==="ⲅ"&&"ⲅⲕⲭ".includes(nx)){o+="N";continue;}
+    o+=CK[ch]||"";
+  }
+  // نشيل الحروف المكررة ونظبط بدايات الكلمات معاها
+  let out="", st=new Set(), si=0;
+  for(let i=0;i<o.length;i++){ while(si<starts.length&&starts[si]<=i){ st.add(out.length); si++; } if(i>0&&o[i]===o[i-1]) continue; out+=o[i]; }
+  return {k:out, st};
+}
+const AK={"ب":"B","ف":"B","ڤ":"B","پ":"B","ت":"T","ث":"T","ط":"T","د":"T","ض":"T","ذ":"T","س":"S","ص":"S","ش":"S","ز":"S","ظ":"S",
+  "ك":"K","خ":"K","غ":"K","ق":"K","ج":"K","ل":"L","م":"M","ن":"N","ر":"R","ه":"H","ح":"H"};
+function skelQuery(q){
+  q=q.toLowerCase(); let o="";
+  if(/[a-z]/.test(q)){
+    q=q.replace(/sh|ch/g,"S").replace(/th|dh/g,"T").replace(/kh|gh/g,"K").replace(/ph/g,"B").replace(/x/g,"KS").replace(/ng/g,"NK");
+    const L={b:"B",p:"B",f:"B",v:"B",t:"T",d:"T",s:"S",z:"S",c:"S",j:"K",k:"K",g:"K",q:"K",l:"L",m:"M",n:"N",r:"R",h:"H"};
+    for(const ch of q){ if(/[SKTBN]/.test(ch)){o+=ch;continue;} o+=L[ch]||""; }
+  }else{
+    for(const ch of norm(q)) o+=AK[ch]||"";
+  }
+  return o.replace(/(.)\1+/g,"$1");
+}
+function buildIndex(){
+  INDEX=[];
+  for(const id in SECS){
+    const s=SECS[id];
+    s.nt=norm(s.t);
+    s.ar.forEach((a,i)=>{
+      const c=s.cop[i]||"";
+      INDEX.push({id,i,a,c,na:normMap(a),nc:c?normMap(c):null,sk:c?skelCop(c):null});
+    });
+  }
+}
+function hl(text,nm,terms){
+  // نلوّن كل كلمة من البحث جوه النص الأصلي
+  const r=[];
+  for(const t of terms){ let p=0; while(t&&(p=nm.n.indexOf(t,p))>-1){ const a=nm.map[p], b=nm.map[p+t.length-1]+1; r.push([a,b]); p+=t.length; } }
+  if(!r.length) return esc(text);
+  r.sort((x,y)=>x[0]-y[0]);
+  let out="",last=0;
+  for(const [a0,b] of r){ let a=a0; if(a<last) a=last; if(b<=a) continue;
+    // نكمّل علامات التشكيل اللي بعد آخر حرف
+    let e=b; while(e<text.length&&(AR_DIAC.test(text[e])||isMark(text[e]))) e++;
+    out+=esc(text.slice(last,a))+"<mark>"+esc(text.slice(a,e))+"</mark>"; last=e; }
+  return out+esc(text.slice(last));
+}
+function search(qRaw){
+  const box=$("#sresIn"), q=norm(qRaw);
+  if(q.length<2){ box.innerHTML=tipsHTML(); return; }
+  const terms=q.split(" ").filter(Boolean);
+  const isCopQ=/[Ⲁ-⳿Ϣ-ϯ]/.test(qRaw);
+  const inScope=id=>S.scope==="all"||(WHERE[id]||[]).some(x=>x.w===S.day&&(SECS[id].k!=="exposition"||x.wk===S.week));
+  const exact=[], seen=new Set();
+  for(const e of INDEX){
+    if(!WHERE[e.id]||!inScope(e.id)) continue;
+    const hay=isCopQ?e.nc:e.na; if(!hay) continue;
+    if(terms.every(t=>hay.n.includes(t))){
+      exact.push({e,score:(hay.n.includes(q)?10:0)+(hay.n.startsWith(q)?3:0),lang:isCopQ?"c":"a"});
+      seen.add(e.id+"|"+e.i);
+    }
+  }
+  exact.sort((x,y)=>y.score-x.score);
+  // عناوين الألحان
+  const titles=Object.keys(SECS).filter(id=>WHERE[id]&&inScope(id)&&terms.every(t=>SECS[id].nt.includes(t)));
+  // بحث بالنطق (قبطي مكتوب بحروف عربي أو إنجليزي)
+  let sound=[];
+  if(!isCopQ){
+    const sk=skelQuery(qRaw);
+    if(sk.length>=4) for(const e of INDEX){
+      if(!e.sk||seen.has(e.id+"|"+e.i)||!WHERE[e.id]||!inScope(e.id)) continue;
+      let p=-1, pos=-1;
+      while((p=e.sk.k.indexOf(sk,p+1))>-1){ if(e.sk.st.has(p)){pos=p;break;} }
+      if(pos>-1) sound.push({e,pos});
+    }
+    sound.sort((x,y)=>x.pos-y.pos);
+  }
+  let h="";
+  const total=exact.length+sound.length+titles.length;
+  if(!total){ box.innerHTML=`<div class="scount">مفيش نتايج لـ «${esc(qRaw.trim())}». جرّب كلمة واحدة أو جزء من الكلمة.</div>`+tipsHTML(true); return; }
+  h+=`<div class="scount">${num(total)} نتيجة</div>`;
+  for(const id of titles.slice(0,8)) h+=hitHTML(id,null,`<div class="hx">${hl(SECS[id].t,normMap(SECS[id].t),terms)}</div>`,"اسم اللحن");
+  const MAX=150;
+  for(const {e,lang} of exact.slice(0,MAX)){
+    const txt=lang==="c"?`<div class="hx c" lang="cop">${hl(e.c,e.nc,terms)}</div>`:`<div class="hx">${hl(e.a,e.na,terms)}</div>`;
+    h+=hitHTML(e.id,e.i,txt);
+  }
+  for(const {e} of sound.slice(0,40)) h+=hitHTML(e.id,e.i,`<div class="hx c" lang="cop">${esc(e.c)}</div><div class="hx">${esc(e.a)}</div>`,"قريب من النطق القبطي");
+  if(exact.length>MAX) h+=`<div class="scount">وفيه ${num(exact.length-MAX)} نتيجة كمان — زوّد كلمة عشان تضيّق البحث.</div>`;
+  box.innerHTML=h;
+}
+function daysLabel(id){
+  const ws=(WHERE[id]||[]);
+  if(ws.length===6||ws.length===7) return "كل الأيام";
+  return ws.map(x=>AR_DAYS[x.w]+(SECS[id].k==="exposition"&&x.w===6?` (الأسبوع ${WEEKS[x.wk-1]})`:"")).join(" · ");
+}
+function hitHTML(id,i,body,tag){
+  return `<button class="hit" data-id="${id}" data-i="${i==null?"":i}"><div><span class="ht">${esc(SECS[id].t)}</span>${tag?`<span class="tag">${tag}</span>`:""}<span class="hd">${daysLabel(id)}</span></div>${body}</button>`;
+}
+function tipsHTML(short){
+  const ex=["قوموا يا بني النور","العليقة","السلام لك يا مريم","تين ثينو","شيري ني ماريا","Ⲧⲉⲛⲑⲏⲛⲟⲩ","إبصالية واطس","طرح"];
+  return `<div class="tips">${short?"":`اكتب أي كلمة أو جملة سمعتها في الكنيسة — بالعربي، أو بالقبطي، أو حتى القبطي بحروف عربي زي ما بتسمعه («تين ثينو إبشوي»)، والبرنامج يوصّلك للجزء على طول.<br>`}
+  <b>جرّب:</b><div class="chips">${ex.map(x=>`<button class="${/[Ⲁ-⳿]/.test(x)?"c":""}">${x}</button>`).join("")}</div></div>`;
+}
+function openSearch(){ $("#search").classList.add("open"); document.body.style.overflow="hidden"; const i=$("#q"); search(i.value); setTimeout(()=>i.focus(),50); }
+function closeSearch(){ $("#search").classList.remove("open"); document.body.style.overflow=""; }
+
+/* ---------- الأحداث ---------- */
+function setupUI(){
+  $("#days").innerHTML=AR_DAYS.map((n,w)=>`<button data-w="${w}">${n}${w===today.getDay()?'<i class="now"></i>':""}</button>`).join("");
+  $("#days").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.day=+b.dataset.w;closePanels();render();scrollTo(0,0);};
+  const sub=`${AR_DAYS[today.getDay()]} ${num(cd.d)} ${C_MONTHS[cd.m-1]} ${num(cd.y)}`+(cd.m===4?` · الأسبوع ${WEEKS[autoWeek-1]}`:"");
+  $("#cdate").textContent=sub;
+  const toggle=(btn,p)=>{const open=!$(p).classList.contains("open");closePanels();if(open){$(p).classList.add("open");$(btn).classList.add("on");}};
+  $("#bToc").onclick=()=>toggle("#bToc","#pToc");
+  $("#bSet").onclick=()=>toggle("#bSet","#pSet");
+  $("#toc").onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();closePanels();jump(a.dataset.id);};
+  document.querySelectorAll(".pills[data-k]").forEach(p=>p.onclick=e=>{
+    const b=e.target.closest("button"); if(!b) return; const k=p.dataset.k; S[k]=b.dataset.v;
+    if(k!=="scope") store.set(k,S[k]);
+    applyView();
+    if(k==="ky"){buildWhere();render();}
+    if(k==="scope") search($("#q").value);
+  });
+  $("#bSearch").onclick=openSearch;
+  $("#sClose").onclick=closeSearch;
+  let t; $("#q").oninput=e=>{clearTimeout(t);t=setTimeout(()=>search(e.target.value),140);};
+  $("#q").onkeydown=e=>{if(e.key==="Enter"){e.target.blur();}};
+  $("#sresIn").onclick=e=>{
+    const c=e.target.closest(".chips button"); if(c){$("#q").value=c.textContent;search(c.textContent);return;}
+    const h=e.target.closest(".hit"); if(!h) return;
+    const id=h.dataset.id, i=h.dataset.i===""?null:+h.dataset.i, ws=WHERE[id]||[];
+    const pick=ws.find(x=>x.w===S.day&&(S.day!==6||SECS[id].k!=="exposition"||x.wk===S.week))||ws[0];
+    closeSearch();
+    if(pick&&(pick.w!==S.day||(pick.w===6&&SECS[id].k==="exposition"&&pick.wk!==S.week))){S.day=pick.w;if(pick.w===6&&SECS[id].k==="exposition")S.week=pick.wk;render();}
+    requestAnimationFrame(()=>jump(id,i));
+  };
+  addEventListener("keydown",e=>{
+    if(e.key==="Escape"){closeSearch();closePanels();}
+    if((e.key==="/"||(e.key==="f"&&(e.ctrlKey||e.metaKey)))&&!$("#search").classList.contains("open")){e.preventDefault();openSearch();}
+  });
+  $("#top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+  addEventListener("scroll",onScroll,{passive:true});
+  addEventListener("resize",applyView);
+}
+function closePanels(){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("open"));$("#bToc").classList.remove("on");$("#bSet").classList.remove("on");}
+let saveT;
+function onScroll(){
+  const h=document.documentElement, max=h.scrollHeight-innerHeight;
+  $("#prog").style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%";
+  $("#top").classList.toggle("show",scrollY>900);
+  clearTimeout(saveT); saveT=setTimeout(()=>{
+    if(scrollY<300) return;
+    const y=160, el=document.elementFromPoint(innerWidth/2,y)?.closest(".ln");
+    if(el){const m=el.id.match(/^l-(.+)-(\d+)$/); if(m) store.set("last_"+S.day,{id:m[1],i:+m[2]});}
+  },400);
+}
+
+/* ---------- البداية ---------- */
+setupUI(); applyView();
+fetch("data.json").then(r=>r.json()).then(d=>{
+  DATA=d; SECS=d.sections; buildWhere(); buildIndex(); render();
+  if(location.hash.startsWith("#q=")){ $("#q").value=decodeURIComponent(location.hash.slice(3)); openSearch(); }
+}).catch(()=>{$("#main").innerHTML='<div class="loading">حصلت مشكلة في تحميل النصوص. اتأكد من النت وافتح الصفحة تاني.</div>';});
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
