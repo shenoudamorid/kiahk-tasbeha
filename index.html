@@ -104,6 +104,10 @@
   .summary .t{font-size:20px; font-weight:700; color:var(--accent)}
   .summary .m{font-size:14px; color:var(--soft)}
   .summary .pills{justify-content:center; margin-top:8px}
+  .season{margin:8px auto 0; max-width:520px; font-size:14.5px; color:var(--gold); line-height:1.8}
+  .season b{color:var(--accent)}
+  #pSet input.txt{width:100%; margin-top:6px; padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:var(--tint); color:inherit; font:inherit; font-size:16px}
+  #proj .pf button.on{background:#3a332d}
   .resume{margin-top:10px; border:1px dashed var(--gold); background:transparent; border-radius:999px; padding:5px 14px; font-size:14px; color:var(--gold)}
 
   .sec{margin:30px 0 0; scroll-margin-top:190px}
@@ -276,12 +280,13 @@
       <button data-v="b">البحري يبدأ</button><button data-v="q">القبلي يبدأ</button><button data-v="off">من غير</button></div></div>
     <div class="opt"><span>الشاشة تفضل منوّرة</span><div class="pills" data-k="wake">
       <button data-v="1">أيوه</button><button data-v="0">لأ</button></div></div>
+    <div class="opt"><span>اسم أسقف الإيبارشية (بيتكتب مكان «...» في الطلبات والمجمع)</span><input class="txt" id="bishop" placeholder="مثلًا: أنبا ..." autocomplete="off"></div>
     <div class="opt"><span>وضع العرض على الشاشة الكبيرة</span><div class="pills"><button id="projBtn">📺 ابدأ العرض</button></div></div>
     <div class="sep"></div>
     <p class="hint">دوس على أي سطر عشان تحطه في المفضلة ⭐ أو تبعته لحد 🔗 أو تبدأ العرض من عنده 📺. وزرار ⏵ تحت على اليمين بيخلّي الصفحة تنزل لوحدها.</p>
     <p class="hint">التسبحة بتتصلّى حسب اليوم: الأحد والإثنين والتلات بلحن <b>آدام</b>، والأربع والخميس والجمعة والسبت بلحن <b>واطس</b>. تسبحة ليلة الأحد (السهرة الكيهكية) بتتصلّى مساء السبت، فاختار «الأحد».</p>
     <p class="hint">القبطي المعرّب لأجزاء يوم الأحد مأخوذ من نص كنسي جاهز، والباقي متحوّل من القبطي بقواعد النطق الكنسي، فممكن تلاقي اختلاف بسيط في كتابة كلمة عن الكتاب اللي معاك.</p>
-    <p class="hint">المحتوى: التسبحة السنوية كاملة للسبع أيام ومعاها إضافات كيهك في أماكنها، ومن زرار الكتاب 📖: تسبحة نصف الليل وتسبحة عشية ورفع بخور عشية وباكر وألحان قداس كيهك، وكتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك»، وكلها داخلة في البحث.</p>
+    <p class="hint">المحتوى: التسبحة السنوية كاملة للسبع أيام ومعاها إضافات كيهك في أماكنها، ومن زرار الكتاب 📖: تسبحة نصف الليل وتسبحة عشية ورفع بخور عشية وباكر وألحان قداس كيهك وبرمون وعيد الميلاد ومدائح العذراء، وكتب «الدرة الأرثوذكسية» و«الإبصلمودية الكيهكية» و«دلال شهر كيهك»، وكلها داخلة في البحث. اسم البطريرك في الطلبات: البابا تواضروس الثاني.</p>
   </div>
   <div class="progress" id="prog"></div>
 </header>
@@ -290,7 +295,7 @@
 <footer>
   النصوص القبطية والعربية من مكتبة <a href="https://tasbeha.org/hymn_library" target="_blank" rel="noopener">Tasbeha.org</a>
   عن طريق مشروع <a href="https://github.com/abanobmikaeel/coptic.io" target="_blank" rel="noopener">coptic.io</a>،
-  وكتابي «الإبصلمودية الكيهكية» و«دلال شهر كيهك» من <a href="https://st-takla.org/" target="_blank" rel="noopener">St-Takla.org</a>،
+  وكتب «الدرة الأرثوذكسية» و«الإبصلمودية الكيهكية» و«دلال شهر كيهك» ومدائح العذراء من <a href="https://st-takla.org/" target="_blank" rel="noopener">St-Takla.org</a>،
   ومدائح وألحان كيهك (التسبحة والعشية ورفع البخور والقداس) من <a href="https://stgeorgesaman.com/libraries/hymns-library/occasionsandfeasts/kiahk/midnight-praise-kiahk-month/" target="_blank" rel="noopener">مكتبة ألحان كنيسة مارجرجس بنزلة السمان</a>،
   والقبطي المعرّب لأجزاء الأحد من <a href="https://github.com/markrofail/coptish-datastore" target="_blank" rel="noopener">Coptish</a>.<br>
   بيشتغل من غير نت بعد أول فتحة. لو لقيت غلط في نص، ابعتهولي.
@@ -298,8 +303,8 @@
 <button id="top" aria-label="لفوق">↑</button>
 <button id="asBtn" aria-label="تمرير تلقائي">⏵</button>
 <div id="asBar"><button id="asStop" aria-label="وقف">⏸</button><button id="asSlow" aria-label="أبطأ">−</button><span id="asSpd"></span><button id="asFast" aria-label="أسرع">+</button></div>
-<div id="lbar"><button id="lbFav">⭐ مفضلة</button><button id="lbShare">🔗 ابعت</button><button id="lbProj">📺 اعرض من هنا</button></div>
-<div id="proj"><div class="pt" id="pjT"></div><div class="pb" id="pjB"></div><div class="pf"><button id="pjX">✕ خروج</button><span id="pjN"></span><span>اسحب أو دوس يمين/شمال</span></div></div>
+<div id="lbar"><button id="lbFav">⭐ مفضلة</button><button id="lbShare">🔗 ابعت</button><button id="lbCopy">📋 انسخ القطعة</button><button id="lbProj">📺 اعرض</button></div>
+<div id="proj"><div class="pt" id="pjT"></div><div class="pb" id="pjB"></div><div class="pf"><button id="pjX">✕ خروج</button><span id="pjN"></span><button id="pjAuto">⏵ تلقائي</button></div></div>
 <div id="toast"></div>
 
 <div id="search" role="dialog" aria-label="بحث في التسبحة">
@@ -408,7 +413,11 @@ function _render(){
   return renderDay();
 }
 function chCls(i){ return S.choir==="off"?"":((i%2===0)===(S.choir==="b")?" chB":" chQ"); }
+let BISHOP=store.get("bishop","");
+const PH=/\(\s*(?:\.\s*){2,6}\)|\(\s*\)|\(\s*فلان\s*\)|فلان/g;
+const fillB=x=>(BISHOP&&x)?x.replace(PH,BISHOP.replace(/^\s*(?:الأنبا|أنبا|انبا)\s+/,"")):x;
 function lineHTML(pre,i,a,t,c){
+  a=fillB(a); t=fillB(t);
   const fv=FAVS.some(f=>f.id===`${pre}-${i}`)?" fav":"";
   if(!c&&!t) return `<div class="ln${chCls(i)}${fv}" id="${pre}-${i}"><div class="ar">${plus(esc(a))}</div></div>`;
   const lt=`<div class="lt${c?"":" tronly"}">${t?`<div class="tr">${plus(esc(t))}</div>`:""}${c?`<div class="cop" lang="cop">${plus(esc(c))}</div>`:""}</div>`;
@@ -454,6 +463,22 @@ function openPiece(id,i){
   closePanels();
   requestAnimationFrame(()=>jumpPiece(id,i));
 }
+const KSUN=["بشارة الملاك لزكريا الكاهن بميلاد يوحنا (لوقا ١: ١–٢٥)","بشارة الملاك جبرائيل للعذراء مريم (لوقا ١: ٢٦–٣٨)","زيارة العذراء لأليصابات (لوقا ١: ٣٩–٥٦)","ميلاد يوحنا المعمدان (لوقا ١: ٥٧–٨٠)"];
+const DAYS_W=n=>n===1?"يوم واحد":n===2?"يومين":`${num(n)} ${n<=10?"أيام":"يوم"}`;
+const ORD=["الأول","التاني","التالت","الرابع","الخامس"];
+function seasonNote(){
+  const out=[];
+  if(S.day===0){
+    const sun=new Date(praiseDate); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
+    const sc=copticDate(sun);
+    if(sc.m===4){ const n=Math.ceil(sc.d/7); out.push(`<b>الأحد ${ORD[n-1]} من كيهك</b> (${num(sc.d)} كيهك)`+(n<=4?`: إنجيل القداس عن ${KSUN[n-1]}`:"")); }
+  }
+  if(cd.m===4&&cd.d<28){ const n=28-cd.d+1; out.push(`باقي <b>${DAYS_W(n)}</b> على عيد الميلاد المجيد (٢٩ كيهك)`); }
+  else if(cd.m===4&&cd.d===28) out.push(`النهارده <b>برمون عيد الميلاد</b> 🌟 — ألحان البرمون والعيد في زرار الكتاب 📖`);
+  else if(cd.m===4&&cd.d===29) out.push(`<b>عيد ميلاد مجيد</b> 🌟 خرستوس أفتونف`);
+  else if(cd.m===3&&cd.d>=16) out.push(`احنا في صوم الميلاد · باقي <b>${DAYS_W(31-cd.d)}</b> على أول كيهك`);
+  return out.length?`<div class="season">${out.join("<br>")}</div>`:"";
+}
 function renderDay(){
   const {day,order}=compose(S.day,S.week,S.ky);
   const isSat=S.day===6, kyOn=S.ky==="1";
@@ -465,6 +490,7 @@ function renderDay(){
     h+=`<div class="pills" id="weeks">${WEEKS.map((n,i)=>`<button data-w="${i+1}" class="${S.week===i+1?"on":""}">الأسبوع ${n}</button>`).join("")}</div>
         <div class="m" style="margin-top:4px">الأسبوع بيغيّر الطرح بس</div>`;
   }
+  if(kyOn) h+=seasonNote();
   const last=store.get("last_"+S.day,null);
   if(last && order.includes(last.id)) h+=`<button class="resume" data-id="${last.id}" data-i="${last.i||0}">كمّل من: ${esc(SECS[last.id].t)}</button>`;
   h+=LEGEND();
@@ -874,8 +900,29 @@ function projShow(){
   $("#proj").classList.toggle("one",!showTr&&!showCop);
   $("#pjN").textContent=`${num(pjI+1)} / ${num(PJ.length)}`;
 }
-function projMove(d){ pjI=Math.max(0,Math.min(PJ.length-1,pjI+d)); projShow(); }
+function projMove(d){ pjI=Math.max(0,Math.min(PJ.length-1,pjI+d)); projShow(); if(pjI>=PJ.length-1&&pjAutoI){ pjAutoI=0; pjAutoSet(); } }
+const PJA=[0,4,6,9,13]; let pjAutoI=0, pjT=null;
+function pjAutoSet(){
+  clearInterval(pjT); pjT=null; const sec=PJA[pjAutoI], b=$("#pjAuto");
+  b.textContent=sec?`⏵ كل ${num(sec)} ثواني`:"⏵ تلقائي"; b.classList.toggle("on",!!sec);
+  if(sec) pjT=setInterval(()=>projMove(1),sec*1000);
+}
+function copySec(ln){
+  const sec=ln.closest(".sec"); if(!sec) return;
+  const title=sec.querySelector("h2")?.firstChild?.textContent?.trim()||"";
+  const withTr=S.lang==="tr"||S.lang==="all";
+  const rows=[...sec.querySelectorAll(".ln")].map(l=>{
+    const a=(l.querySelector(".ar")?.innerText||"").trim(), t=withTr?(l.querySelector(".tr")?.innerText||"").trim():"";
+    return [t,a].filter(Boolean).join("\n");
+  }).filter(Boolean);
+  const text=(title?"✝ "+title+"\n\n":"")+rows.join("\n\n");
+  const done=()=>toast("اتنسخت القطعة كلها 📋");
+  if(navigator.clipboard&&isSecureContext) navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){ const ta=document.createElement("textarea"); ta.value=text; ta.style.cssText="position:fixed;opacity:0;top:0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");done();}catch(e){toast("مقدرتش أنسخ");} ta.remove(); }
 function projClose(){
+  pjAutoI=0; pjAutoSet();
   $("#proj").classList.remove("open"); document.body.style.overflow="";
   try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
   const el=PJ[pjI]; if(el) el.scrollIntoView({block:"center"});
@@ -940,6 +987,10 @@ function setupExtras(){
   $("#lbFav").onclick=()=>{ if(barLn) toggleFav(barLn); hideBar(); };
   $("#lbShare").onclick=()=>{ if(barLn) shareLn(barLn); hideBar(); };
   $("#lbProj").onclick=()=>{ const l=barLn; hideBar(); projOpen(l); };
+  $("#lbCopy").onclick=()=>{ const l=barLn; hideBar(); if(l) copySec(l); };
+  $("#pjAuto").onclick=e=>{ e.stopPropagation(); pjAutoI=(pjAutoI+1)%PJA.length; pjAutoSet(); };
+  const bi=$("#bishop"); bi.value=BISHOP;
+  bi.onchange=()=>{ BISHOP=bi.value.trim(); store.set("bishop",BISHOP); render(); toast(BISHOP?"اتحفظ اسم الأسقف ✓":"اتشال اسم الأسقف"); };
   $("#favBox").onclick=e=>{ const a=e.target.closest("[data-fav]"); if(!a) return; e.preventDefault(); const f=FAVS[+a.dataset.fav]; if(f) goTo(f.id,f.w,f.wk,f.bk); };
   $("#asBtn").onclick=asStart; $("#asStop").onclick=asStop;
   $("#asSlow").onclick=()=>{ asI=Math.max(0,asI-1); store.set("asI",asI); asLabel(); };
@@ -979,7 +1030,7 @@ function setupExtras(){
 
 /* ---------- البداية ---------- */
 setupUI(); setupExtras(); applyView();
-const APPV="14";
+const APPV="15";
 const booksP=fetch("books.json?v="+APPV,{cache:"no-cache"}).then(r=>r.json()).catch(()=>null);
 fetch("data.json?v="+APPV,{cache:"no-cache"}).then(r=>r.json()).then(async d=>{
   DATA=d; SECS=d.sections; buildWhere(); buildIndex(); render();
